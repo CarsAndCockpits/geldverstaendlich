@@ -37,6 +37,20 @@
       <input id="gv-password" type="password" placeholder="Passwort" autocomplete="current-password">
       <button id="gv-login-button" type="button" onclick="gvLogin()">Anmelden</button>
       <div id="gv-login-message"></div>
+      <p style="margin:14px 0 0"><a href="#" onclick="gvForgot();return false" style="color:#e5b94f;font-size:14px">Passwort vergessen?</a></p>
+    </div>
+  </div>
+
+  <!-- NEUES PASSWORT -->
+  <div id="gv-recovery" class="gv-login-wrap" style="display:none;">
+    <div class="gv-login-card">
+      <div class="gv-brand">G€LDVERSTÄNDLICH</div>
+      <h1>Neues Passwort</h1>
+      <p class="gv-muted">Lege ein neues Passwort fest (mindestens 12 Zeichen).</p>
+      <input id="gv-new-password" type="password" placeholder="Neues Passwort" autocomplete="new-password">
+      <input id="gv-new-password2" type="password" placeholder="Neues Passwort wiederholen" autocomplete="new-password">
+      <button type="button" onclick="gvSetNewPassword()">Passwort speichern</button>
+      <div id="gv-recovery-message" style="min-height:22px;margin-top:14px"></div>
     </div>
   </div>
 
@@ -1153,7 +1167,28 @@ async function gvLoadRentenData(){
   try{return await gvRentenLoading;}finally{gvRentenLoading=null;}
 }
 
-gvCheckSession();
+async function gvForgot(){
+  const email=document.getElementById("gv-email").value.trim(), m=document.getElementById("gv-login-message");
+  if(!email){m.textContent="Bitte oben deine E-Mail-Adresse eintragen, dann noch einmal auf „Passwort vergessen?“ klicken.";return}
+  const {error}=await gvSupabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/admin/"});
+  m.textContent=error?"❌ Das hat nicht funktioniert: "+error.message:"✉️ Falls ein Konto existiert, ist ein Link zum Zurücksetzen unterwegs. Bitte prüfe dein Postfach (auch den Spam-Ordner).";
+}
+async function gvSetNewPassword(){
+  const a=document.getElementById("gv-new-password").value, b=document.getElementById("gv-new-password2").value, m=document.getElementById("gv-recovery-message");
+  if(a.length<12){m.textContent="Bitte mindestens 12 Zeichen verwenden.";return}
+  if(a!==b){m.textContent="Die beiden Passwörter stimmen nicht überein.";return}
+  const {error}=await gvSupabase.auth.updateUser({password:a});
+  if(error){m.textContent="❌ "+error.message;return}
+  history.replaceState({},document.title,location.pathname);
+  document.getElementById("gv-recovery").style.display="none";
+  await gvShowDashboard();
+}
+let gvRecoveryMode=/type=recovery/.test(location.hash);
+gvSupabase.auth.onAuthStateChange((event)=>{
+  if(event==="PASSWORD_RECOVERY"){gvRecoveryMode=true;document.getElementById("gv-login").style.display="none";document.getElementById("gv-dashboard").style.display="none";document.getElementById("gv-recovery").style.display="flex";}
+});
+if(gvRecoveryMode){document.getElementById("gv-login").style.display="none";document.getElementById("gv-recovery").style.display="flex";}
+else gvCheckSession();
 </script>
 </main>
 <footer class="site-footer"><div class="wrap">

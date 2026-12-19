@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weiterempfehlen & 100 € Gutschein sichern – G€LDVERSTÄNDLICH</title>
+<meta name="description" content="Empfiehl Sascha Stade per WhatsApp weiter und erhalte für jede erfolgreiche Empfehlung einen 100-€-Gutschein deiner Wahl.">
+
+<link rel="canonical" href="https://geldverstaendlich.de/empfehlen/">
+<meta property="og:title" content="Weiterempfehlen & 100 € Gutschein sichern – G€LDVERSTÄNDLICH">
+<meta property="og:description" content="Empfiehl Sascha Stade per WhatsApp weiter und erhalte für jede erfolgreiche Empfehlung einen 100-€-Gutschein deiner Wahl.">
+<meta property="og:image" content="https://geldverstaendlich.de/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">G<b>€</b>LDVERSTÄNDLICH</a>
+<button class="nav-toggle" aria-label="Menü" aria-expanded="false">☰</button>
+<nav class="nav" aria-label="Hauptmenü"><a href="/">Start</a><a href="/rentencheck/">Rentencheck</a><a href="/empfehlen/" aria-current="page">Empfehlen</a><a class="btn" href="/termin/">Termin buchen</a></nav>
+</div></header>
+<main id="inhalt">
+<section class="hero">
+  <div class="wrap narrow center">
+    <span class="eyebrow">Empfehlungsprogramm</span>
+    <h1>Weiterempfehlen <span class="gold">lohnt sich.</span></h1>
+    <p class="lead" style="margin:0 auto">Du kennst jemanden, für den meine Beratung interessant sein könnte? Empfiehl mich weiter und sichere dir bei einem erfolgreichen Abschluss einen <strong class="gold">100-€-Gutschein</strong>.</p>
+    <div class="values" style="justify-content:center;margin-top:24px"><span>1. Empfehlung = 100 €</span><span>2. Empfehlung = weitere 100 €</span><span>3. Empfehlung = nochmal 100 €</span></div>
+  </div>
+</section>
+
+<section class="section-alt" style="padding-top:64px">
+  <div class="wrap">
+    <div class="grid grid-3" style="margin-bottom:56px">
+      <div class="card"><span class="step-num">1</span><h3>Empfehlung erstellen</h3><p class="muted">Trag unten den Vornamen ein – WhatsApp öffnet sich mit einer fertigen, persönlichen Nachricht.</p></div>
+      <div class="card"><span class="step-num">2</span><h3>Kennenlernen</h3><p class="muted">Über den persönlichen Link sieht sich die Person ein kurzes Video von mir an – ganz unverbindlich.</p></div>
+      <div class="card"><span class="step-num">3</span><h3>100 € erhalten</h3><p class="muted">Kommt ein Abschluss zustande, erhältst du nach Ablauf der Widerrufsfrist deinen Gutschein.</p></div>
+    </div>
+
+    <div class="form-card center" id="gv-empfehlung">
+      <h2 style="font-size:30px">Du hast schon jemanden im Kopf? 👀</h2>
+      <p class="muted">Dann dauert deine Empfehlung weniger als eine Minute.</p>
+
+      <form id="gv-formular" novalidate>
+        <div class="field"><label for="gv-vorname">An wen möchtest du mich weiterempfehlen?</label>
+          <input id="gv-vorname" class="input" type="text" autocomplete="off" placeholder="Vorname der empfohlenen Person" maxlength="50" required></div>
+        <div class="field"><input id="gv-telefon" class="input" type="tel" autocomplete="off" placeholder="Telefonnummer (freiwillig)"></div>
+        <p class="small muted" style="text-align:left">🔒 <strong class="gold">Deine Empfehlung bleibt vertraulich.</strong> Die Telefonnummer ist freiwillig und wird nur für diese Empfehlung gespeichert. Ich melde mich erst, wenn die Person ausdrücklich zugestimmt hat. Lehnt sie ab oder antwortet sie nicht innerhalb von 30 Tagen, werden ihre Daten gelöscht.</p>
+
+        <div class="field" style="margin-top:22px"><label for="gv-empfehler-name">Deine Angaben</label>
+          <input id="gv-empfehler-name" class="input" type="text" autocomplete="name" placeholder="Dein Vor- und Nachname" maxlength="100" required></div>
+        <div class="field"><input id="gv-email" class="input" type="email" autocomplete="email" placeholder="Deine E-Mail-Adresse" required></div>
+        <div class="hp" aria-hidden="true"><label>Website<input id="gv-website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check"><input id="gv-terms" type="checkbox" required><span>Ich habe die <a href="/teilnahmebedingungen/" target="_blank">Teilnahmebedingungen</a> und die <a href="/datenschutz/" target="_blank">Datenschutzhinweise</a> gelesen und bin einverstanden.</span></label>
+
+        <button id="gv-button" class="btn btn-block" type="submit">📲 Jetzt per WhatsApp weiterempfehlen</button>
+        <div id="gv-meldung" class="msg" role="status" aria-live="polite"></div>
+      </form>
+
+      <div id="gv-erfolg-box" hidden>
+        <div class="card" style="border-color:rgba(58,199,121,.45);background:rgba(58,199,121,.08);margin-bottom:16px">
+          <div style="width:46px;height:46px;border-radius:50%;background:var(--green);color:#111;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">✓</div>
+          <strong id="gv-erfolg-titel" style="display:block;font-size:20px;margin-bottom:6px">Empfehlung erstellt!</strong>
+          <span id="gv-erfolg-text" class="muted small">Deine Empfehlung wurde gespeichert.</span>
+        </div>
+        <button id="gv-whatsapp-button" class="btn btn-wa btn-block" type="button">📲 Nachricht über WhatsApp senden</button>
+        <div id="gv-nach-whatsapp" hidden style="margin-top:18px">
+          <p class="small" style="color:#74d99d;font-weight:700">✓ WhatsApp wurde geöffnet.</p>
+          <p style="font-weight:700">Noch jemanden im Kopf? 👀</p>
+          <button id="gv-weitere-button" class="btn btn-ghost btn-block" type="button">＋ Weitere Person empfehlen</button>
+        </div>
+      </div>
+
+      <p class="small muted" style="margin:24px 0 0">100 € Gutschein deiner Wahl für jede erfolgreiche Empfehlung. Die Prämie erhältst du nach einem erfolgreichen Abschluss und Ablauf der Widerrufsfrist. <a href="/teilnahmebedingungen/">Teilnahmebedingungen</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center narrow" style="margin:0 auto 34px">
+      <h2>Kennst du jemanden, der …?</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">🏖️ sich fragt, ob die Rente später reicht?</div>
+      <div class="card">📈 endlich mit dem Vermögensaufbau starten möchte?</div>
+      <div class="card">🛡️ wissen möchte, ob er sinnvoll abgesichert ist?</div>
+      <div class="card">👨‍👩‍👧 für seine Kinder finanziell vorsorgen möchte?</div>
+      <div class="card">💶 seine Finanzen einfach mal sortieren möchte?</div>
+      <div class="card" style="border-color:rgba(229,185,79,.4)"><strong class="gold">Dann könnte deine Empfehlung genau richtig sein.</strong></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const S = { name:"gv_referrer_name", email:"gv_referrer_email", wa:"gv_whatsapp_url", lead:"gv_last_lead_name", created:"gv_referral_created", opened:"gv_whatsapp_opened" };
+  const ss = { get:k=>{try{return sessionStorage.getItem(k)}catch(_){return null}}, set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(_){}}, del:k=>{try{sessionStorage.removeItem(k)}catch(_){}} };
+
+  function erfolg(vorname){
+    $("gv-formular").hidden = true; $("gv-erfolg-box").hidden = false;
+    $("gv-erfolg-titel").textContent = "Empfehlung für " + vorname + " erstellt!";
+    $("gv-erfolg-text").textContent = "Öffne jetzt WhatsApp und sende " + vorname + " die vorbereitete persönliche Nachricht.";
+  }
+  function freischalten(){
+    $("gv-nach-whatsapp").hidden = false;
+    const lead = ss.get(S.lead);
+    if (lead) $("gv-whatsapp-button").textContent = "📲 WhatsApp-Nachricht für " + lead + " erneut öffnen";
+  }
+  function restore(){
+    if (ss.get(S.name)) $("gv-empfehler-name").value = ss.get(S.name);
+    if (ss.get(S.email)) $("gv-email").value = ss.get(S.email);
+    if (ss.get(S.created) === "1") { erfolg(ss.get(S.lead) || "deinen Kontakt"); if (ss.get(S.opened) === "1") freischalten(); }
+  }
+
+  $("gv-formular").addEventListener("submit", async e => {
+    e.preventDefault();
+    const vorname = $("gv-vorname").value.trim(), telefon = $("gv-telefon").value.trim();
+    const name = $("gv-empfehler-name").value.trim(), email = $("gv-email").value.trim();
+    const msg = $("gv-meldung"), btn = $("gv-button");
+    msg.className = "msg err";
+    if (!vorname) return msg.textContent = "⚠️ Bitte gib den Vornamen der empfohlenen Person ein.";
+    if (telefon && telefon.replace(/\D/g,"").length < 7) return msg.textContent = "⚠️ Bitte gib eine gültige Telefonnummer ein.";
+    if (!name) return msg.textContent = "⚠️ Bitte gib deinen Vor- und Nachnamen ein.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return msg.textContent = "⚠️ Bitte gib deine gültige E-Mail-Adresse ein.";
+    if (!$("gv-terms").checked) return msg.textContent = "⚠️ Bitte bestätige die Teilnahmebedingungen.";
+
+    // Fenster im Klick öffnen, damit der Pop-up-Blocker nicht greift
+    const tab = window.open("about:blank", "_blank");
+    btn.disabled = true; btn.textContent = "Empfehlung wird erstellt …"; msg.className = "msg"; msg.textContent = "Einen Moment bitte …";
+    try {
+      const r = await fetch(GV.fn("get-referral-code"), { method:"POST", headers: GV.headers(),
+        body: JSON.stringify({ email, referrer_name:name, lead_name:vorname, lead_phone:telefon, accepted_terms:true, website:$("gv-website").value }) });
+      const data = await r.json();
+      if (!r.ok || !data.referral_code || !data.referral_id) throw new Error(data.error || "Fehler");
+
+      const link = location.origin + "/hallo/?ref=" + encodeURIComponent(data.referral_code) + "&rid=" + encodeURIComponent(data.referral_id);
+      const mobil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+      const vorn = name.split(/\s+/)[0], e1 = mobil ? " 😊" : "", e2 = mobil ? "👉 " : "";
+      const text = `Hey ${vorname}${e1}\n\nich hab da jemanden, den ich dir gerne mal empfehlen möchte.\n\nSascha ist Finanzcoach und hilft bei Themen wie Altersvorsorge, Vermögensaufbau und Absicherung.\n\nIch dachte mir, vielleicht ist das ja auch für dich interessant.${e1}\n\nEr hat ein kurzes Video gemacht, in dem er sich vorstellt und erklärt, was er macht. Schau einfach mal rein, wenn du magst.\n\nHier ist der Link:\n${e2}${link}\n\nLiebe Grüße\n${vorn}`;
+      const wa = "https://wa.me/?text=" + encodeURIComponent(text);
+
+      ss.set(S.name, name); ss.set(S.email, email); ss.set(S.wa, wa); ss.set(S.lead, vorname); ss.set(S.created, "1"); ss.set(S.opened, "1");
+      erfolg(vorname); freischalten();
+      if (tab && !tab.closed) tab.location.href = wa;
+      else $("gv-erfolg-text").textContent = "Deine Empfehlung wurde gespeichert. Öffne WhatsApp bitte über den Button unten.";
+    } catch (err) {
+      if (tab && !tab.closed) tab.close();
+      console.error(err);
+      msg.className = "msg err"; msg.textContent = "❌ Das hat leider nicht funktioniert. Bitte versuche es noch einmal.";
+      btn.disabled = false; btn.textContent = "📲 Jetzt per WhatsApp weiterempfehlen";
+    }
+  });
+
+  $("gv-whatsapp-button").addEventListener("click", () => {
+    const wa = ss.get(S.wa); if (!wa) return;
+    ss.set(S.opened, "1"); freischalten(); window.open(wa, "_blank");
+  });
+
+  $("gv-weitere-button").addEventListener("click", () => {
+    [S.wa, S.lead, S.created, S.opened].forEach(ss.del);
+    $("gv-vorname").value = ""; $("gv-telefon").value = "";
+    $("gv-nach-whatsapp").hidden = true; $("gv-erfolg-box").hidden = true; $("gv-formular").hidden = false;
+    $("gv-meldung").textContent = "";
+    const b = $("gv-button"); b.disabled = false; b.textContent = "📲 Jetzt per WhatsApp weiterempfehlen";
+    setTimeout(() => $("gv-vorname").focus(), 100);
+  });
+
+  restore();
+  window.addEventListener("pageshow", restore);
+})();
+</script>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© <span data-year></span> G€LDVERSTÄNDLICH · Sascha Stade</span>
+<nav aria-label="Rechtliches"><a href="/termin/">Termin</a><a href="/teilnahmebedingungen/">Teilnahmebedingungen</a><a href="/datenschutz/">Datenschutz</a><a href="/impressum/">Impressum</a></nav>
+</div></footer>
+</body>
+</html>

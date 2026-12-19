@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kostenloses Kennenlerngespräch buchen – G€LDVERSTÄNDLICH</title>
+<meta name="description" content="Such dir einen passenden Termin für ein kostenloses, unverbindliches Kennenlerngespräch mit Sascha Stade aus. 20 Minuten per Google Meet.">
+
+<link rel="canonical" href="https://geldverstaendlich.de/termin/">
+<meta property="og:title" content="Kostenloses Kennenlerngespräch buchen – G€LDVERSTÄNDLICH">
+<meta property="og:description" content="Such dir einen passenden Termin für ein kostenloses, unverbindliches Kennenlerngespräch mit Sascha Stade aus. 20 Minuten per Google Meet.">
+<meta property="og:image" content="https://geldverstaendlich.de/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">G<b>€</b>LDVERSTÄNDLICH</a>
+<button class="nav-toggle" aria-label="Menü" aria-expanded="false">☰</button>
+<nav class="nav" aria-label="Hauptmenü"><a href="/">Start</a><a href="/rentencheck/">Rentencheck</a><a href="/empfehlen/">Empfehlen</a><a class="btn" href="/termin/">Termin buchen</a></nav>
+</div></header>
+<main id="inhalt">
+<section class="hero" style="padding:64px 0 36px">
+  <div class="wrap narrow center">
+    <span class="eyebrow">Termin buchen</span>
+    <h1 id="t-title" style="font-size:clamp(32px,5vw,50px)">Dein kostenloses Kennenlerngespräch</h1>
+    <p class="lead" id="t-lead" style="margin:0 auto">Such dir einfach einen Termin aus, der für dich passt. In einem kurzen, unverbindlichen Gespräch lernen wir uns kennen und schauen gemeinsam, welche Themen für dich wichtig sind.</p>
+    <div class="values" style="justify-content:center;margin-top:20px"><span id="t-dauer">20 Minuten</span><span>Kostenlos</span><span>Unverbindlich</span><span>Per Google Meet</span></div>
+  </div>
+</section>
+
+<section style="padding:20px 0 84px">
+  <div class="wrap" style="max-width:1000px">
+    <div class="consent-embed" id="cal-box" style="min-height:420px">
+      <div class="ce-inner" style="min-height:420px">
+        <div style="font-size:44px">📅</div>
+        <h3 style="margin:0">Freie Termine anzeigen</h3>
+        <p>Der Terminkalender wird von Cal.com bereitgestellt. Mit Klick auf den Button wird er geladen und dabei werden Daten an Cal.com (USA) übertragen. <a href="/datenschutz/#calcom">Mehr erfahren</a></p>
+        <button class="btn" id="cal-load" type="button">Kalender laden</button>
+      </div>
+    </div>
+    <p class="center muted small" style="margin-top:18px">Lieber per WhatsApp? <a href="https://wa.me/4915567268769?text=Hi%20Sascha%2C%20ich%20w%C3%BCrde%20gerne%20einen%20Termin%20vereinbaren." target="_blank" rel="noopener">Schreib mir einfach</a>.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  const p = new URLSearchParams(location.search);
+  const typ = p.get("typ");
+  // Zweite Terminart „Rentenlücke berechnen“ – sobald in Cal.com angelegt, hier den Link eintragen.
+  const TYPES = {
+    kennenlernen: { link: GV.CAL_LINK },
+    rentenluecke: { link: GV.CAL_LINK, title: "Deine Rentenlücke genau berechnen", lead: "Wir schauen uns deine Renteninformation und bestehende Vorsorge gemeinsam an und rechnen deine tatsächliche Lücke nach. Halte deine Unterlagen gern bereit.", dauer: "Kostenlos & persönlich" }
+  };
+  const T = TYPES[typ] || TYPES.kennenlernen;
+  if (T.title) { document.getElementById("t-title").textContent = T.title; document.getElementById("t-lead").textContent = T.lead; document.getElementById("t-dauer").textContent = T.dauer; }
+
+  let ref = p.get("ref") || "", rid = p.get("rid") || "";
+  try { ref = ref || sessionStorage.getItem("gv_referral_code") || ""; rid = rid || sessionStorage.getItem("gv_referral_id") || ""; } catch(_) {}
+  const quelle = rid ? "empfehlung" : (typ === "rentenluecke" ? "rentencheck" : "direkt");
+
+  document.getElementById("cal-load").addEventListener("click", () => {
+    const box = document.getElementById("cal-box");
+    box.innerHTML = '<div id="cal-inline" style="width:100%;min-height:700px;overflow:auto"></div>';
+    box.style.background = "transparent"; box.style.border = "0";
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "gv", { origin: "https://app.cal.com" });
+    const config = { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "dark", "metadata[quelle]": quelle };
+    if (ref) config["metadata[ref]"] = ref;
+    if (rid) config["metadata[rid]"] = rid;
+    if (p.get("name")) config.name = p.get("name");
+    if (p.get("email")) config.email = p.get("email");
+    if (p.get("lead")) config["metadata[lead]"] = p.get("lead");
+    Cal.ns.gv("inline", { elementOrSelector: "#cal-inline", config, calLink: T.link });
+    Cal.ns.gv("ui", { theme: "dark", cssVarsPerTheme: { dark: { "cal-brand": "#e5b94f" } }, hideEventTypeDetails: false, layout: "month_view" });
+  });
+})();
+</script>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© <span data-year></span> G€LDVERSTÄNDLICH · Sascha Stade</span>
+<nav aria-label="Rechtliches"><a href="/termin/">Termin</a><a href="/teilnahmebedingungen/">Teilnahmebedingungen</a><a href="/datenschutz/">Datenschutz</a><a href="/impressum/">Impressum</a></nav>
+</div></footer>
+</body>
+</html>

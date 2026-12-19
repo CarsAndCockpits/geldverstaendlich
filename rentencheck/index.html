@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kostenloser Rentencheck – Wie viel fehlt dir im Ruhestand? | G€LDVERSTÄNDLICH</title>
+<meta name="description" content="In sechs kurzen Schritten zu deiner ersten Einschätzung: Wie groß könnte deine Rentenlücke sein? Kostenlos, verständlich und ohne erfundene Werte.">
+
+<link rel="canonical" href="https://geldverstaendlich.de/rentencheck/">
+<meta property="og:title" content="Kostenloser Rentencheck – Wie viel fehlt dir im Ruhestand? | G€LDVERSTÄNDLICH">
+<meta property="og:description" content="In sechs kurzen Schritten zu deiner ersten Einschätzung: Wie groß könnte deine Rentenlücke sein? Kostenlos, verständlich und ohne erfundene Werte.">
+<meta property="og:image" content="https://geldverstaendlich.de/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">G<b>€</b>LDVERSTÄNDLICH</a>
+<button class="nav-toggle" aria-label="Menü" aria-expanded="false">☰</button>
+<nav class="nav" aria-label="Hauptmenü"><a href="/">Start</a><a href="/rentencheck/" aria-current="page">Rentencheck</a><a href="/empfehlen/">Empfehlen</a><a class="btn" href="/termin/">Termin buchen</a></nav>
+</div></header>
+<main id="inhalt">
+<section style="padding:56px 0 84px;background:radial-gradient(900px 420px at 85% -10%,rgba(229,185,79,.16),transparent 60%)">
+<div class="wrap">
+<div id="gv-rentencheck">
+  <div class="gv-brand">G€LDVERSTÄNDLICH</div>
+  <h2>Wie viel könnte dir im Ruhestand fehlen?</h2>
+  <p class="gv-subtitle">Dein kostenloser Rentencheck: eine erste Einschätzung mit deinen Zahlen. Nach sechs kurzen Schritten erhältst du deine persönliche Einschätzung. Zum Schluss brauchen wir deinen Vornamen und deine E-Mail-Adresse.</p>
+  <p id="gv-progress-info" aria-live="polite">Schritt 1 von 6</p>
+  <div class="gv-progress-bg"><div id="gv-progress"></div></div>
+  <form id="gv-questions" novalidate="">
+    <section class="gv-step" data-step="1">
+      <h3>Wie viel Zeit bleibt dir bis zum Ruhestand?</h3>
+      <label for="gv-age">Dein Alter in Jahren</label><input id="gv-age" type="number" min="18" max="99" step="1" inputmode="numeric" required="">
+      <label for="gv-retirement">Mit welchem Alter möchtest du in Rente gehen?</label><input id="gv-retirement" type="number" min="19" max="100" step="1" value="67" inputmode="numeric" required="">
+      <p class="gv-hint">Das ist dein Wunschalter. Ob und mit welchen Abschlägen es möglich ist, muss separat geprüft werden.</p>
+    </section>
+    <section class="gv-step" data-step="2" hidden="">
+      <h3>Wie viel möchtest du monatlich zur Verfügung haben?</h3>
+      <label for="gv-budget">Gewünschtes Monatsbudget in Euro</label><input id="gv-budget" type="number" min="100" max="50000" step="1" inputmode="decimal" placeholder="Zum Beispiel 2000" required="">
+      <p class="gv-hint">Denke in heutigen Preisen: Wohnen, Lebensmittel, Freizeit und Reisen. Gemeint ist der Betrag, der dir nach Steuern und Versicherungsbeiträgen zum Leben bleibt.</p>
+    </section>
+    <section class="gv-step" data-step="3" hidden="">
+      <h3>Welche Rentenangabe hast du?</h3>
+      <label for="gv-pension-mode">Deine erwartete gesetzliche Rente oder Pension</label>
+      <select id="gv-pension-mode">
+        <option value="unknown">Weiß ich noch nicht</option>
+        <option value="gross_future">Bruttobetrag aus meiner Renteninformation</option>
+        <option value="net_today">Bereits geschätzter verfügbarer Betrag in heutiger Kaufkraft</option>
+      </select>
+      <div id="gv-pension-field" hidden=""><label id="gv-pension-label" for="gv-pension">Monatlicher Betrag in Euro</label><input id="gv-pension" type="number" min="0" max="50000" step="1" inputmode="decimal"></div>
+
+      <div id="gv-scenario-settings" hidden="">
+        <p class="gv-hint"><strong>Beispielrechnung statt individueller Nettoberechnung:</strong> Die folgenden Werte sind frei wählbare Modellannahmen, keine Aussage über deine tatsächlichen Abzüge oder die künftige Inflation. Du kannst sie ändern.</p>
+        <label for="gv-inflation">Angenommene jährliche Inflation in Prozent</label><input id="gv-inflation" type="number" min="0" max="10" step="0.1" value="2" inputmode="decimal">
+        <label for="gv-deductions">Angenommene Abzüge vom Bruttobetrag in Prozent</label><input id="gv-deductions" type="number" min="0" max="60" step="1" value="20" inputmode="decimal">
+        <p class="gv-hint">20 % sind nur ein Beispiel für Steuern und Versicherungsbeiträge zusammen. Es werden keine künftigen Rentenerhöhungen angenommen. Dein Wunsch-Rentenbeginn kann zusätzliche Abschläge erfordern, die hier nicht berechnet werden.</p>
+      </div>
+      <p id="gv-pension-help" class="gv-hint">Du kannst auch ohne diese Angabe weitermachen. Wir erfinden keine Rentenhöhe.</p>
+    </section>
+    <section class="gv-step" data-step="4" hidden="">
+      <h3>Welche weiteren monatlichen Einkünfte erwartest du?</h3>
+      <label for="gv-extra-mode">Zum Beispiel Betriebsrente, private Rente oder Mieteinnahmen</label>
+      <select id="gv-extra-mode"><option value="known">Ich kann den verfügbaren Betrag einschätzen</option><option value="unknown">Ich weiß es noch nicht</option></select>
+      <div id="gv-extra-field"><label for="gv-extra">Zusammen pro Monat in Euro – in heutiger Kaufkraft</label><input id="gv-extra" type="number" min="0" max="50000" step="1" value="0" inputmode="decimal"></div>
+      <p class="gv-hint">Trage nur den Betrag ein, der nach Steuern, Versicherungsbeiträgen und Kosten zum Leben bleibt. Wenn du keine weiteren Einkünfte erwartest, trage 0 ein. Bei unklaren Bruttowerten wähle „Ich weiß es noch nicht“.</p>
+    </section>
+    <section class="gv-step" data-step="5" hidden="">
+      <h3>Was baust du bereits zusätzlich auf?</h3>
+      <label for="gv-capital">Vorhandenes Vorsorgevermögen in Euro (optional)</label><input id="gv-capital" type="number" min="0" max="10000000" step="1" inputmode="decimal" placeholder="Zum Beispiel 10000">
+      <label for="gv-savings">Monatliche Sparrate für den Ruhestand in Euro (optional)</label><input id="gv-savings" type="number" min="0" max="50000" step="1" inputmode="decimal" placeholder="Zum Beispiel 150">
+      <p class="gv-hint">Diese Angaben zeigen wir separat. Wir rechnen daraus keine garantierte Zusatzrente. Bausteine, die schon bei deinen monatlichen Einkünften enthalten sind, sollten nicht doppelt gezählt werden.</p>
+    </section>
+    <section class="gv-step" data-step="6" hidden="">
+      <h3>Was möchtest du als Nächstes klären?</h3>
+      <label for="gv-goal">Dein wichtigstes Anliegen</label><select id="gv-goal"><option value="overview">Einen verständlichen Überblick bekommen</option><option value="gap">Meine Rentenlücke genauer berechnen lassen</option><option value="contracts">Meine bestehenden Vorsorgebausteine prüfen</option></select>
+      <p class="gv-hint">Dein Ergebnis ist eine erste Einschätzung. Sascha kann deine tatsächliche Situation anschließend anhand deiner Unterlagen genauer berechnen.</p>
+    </section>
+    <p id="gv-question-error" role="alert"></p>
+    <div class="gv-navigation"><button id="gv-back" type="button">← Zurück</button><button id="gv-next" class="gv-primary" type="submit">Weiter →</button></div>
+  </form>
+
+  <section id="gv-contact-panel" hidden="">
+    <h3>Fast geschafft – deine Einschätzung ist bereit.</h3>
+    <p>Trag deinen Vornamen und deine E-Mail-Adresse ein, um dein Ergebnis anzuzeigen. Deine Angaben werden zusammen mit deinen Antworten für die persönliche Klärung an Sascha übermittelt.</p>
+    <form id="gv-contact-form">
+      <label for="gv-firstname">Vorname</label><input id="gv-firstname" autocomplete="given-name" maxlength="80" required="">
+      <label for="gv-email">E-Mail-Adresse</label><input id="gv-email" type="email" autocomplete="email" maxlength="150" required="">
+      <div class="hp" aria-hidden="true"><label>Website<input id="gv-website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <label class="gv-consent"><input id="gv-consent" type="checkbox" required=""><span>Ich möchte, dass Sascha meine Angaben für die persönliche Klärung meiner Altersvorsorge erhält und mich dazu per E-Mail kontaktieren darf.</span></label>
+      <p class="gv-hint">Mehr dazu in der <a href="/datenschutz/" style="color:#e5b94f">Datenschutzerklärung</a>. Du bekommst deine Einschätzung zusätzlich per E-Mail. Es wird noch kein Termin gebucht.</p>
+      <button id="gv-submit-button" class="gv-primary" type="submit">Meine Einschätzung anzeigen →</button>
+    </form>
+    <p id="gv-form-message" role="status" aria-live="polite"></p>
+    <button id="gv-gate-back" type="button" class="gv-share-button">← Angaben prüfen</button>
+  </section>
+  <section id="gv-result" hidden="" aria-labelledby="gv-result-title" tabindex="-1">
+    <h3 id="gv-result-title">Deine erste Einschätzung</h3>
+    <div class="gv-result-box"><p id="gv-gap-label"></p><div id="gv-gap-number"></div><p id="gv-gap-text"></p></div>
+    <div class="gv-disclaimer"><strong>Wichtig: Das ist eine Einschätzung.</strong><p>Diese Auswertung gibt dir eine grobe Orientierung auf Basis deiner Angaben. Sie ist keine verbindliche Rentenberechnung. Deine tatsächliche Rentenlücke muss Sascha im persönlichen Gespräch anhand deiner Renteninformation und vorhandenen Vorsorge genauer berechnen.</p></div>
+    <dl id="gv-breakdown"></dl>
+    <h4>Was deine Zahlen bedeuten</h4><ul id="gv-insights"></ul>
+    <details><summary>So entsteht deine Einschätzung</summary><p>Wir vergleichen dein gewünschtes Monatsbudget mit den von dir angegebenen verfügbaren monatlichen Alterseinkünften – jeweils in heutiger Kaufkraft. Sind diese Beträge bekannt und vergleichbar, zeigen wir eine geschätzte Rentenlücke. Bei Bruttowerten zeigen wir separat eine Beispielrechnung mit den gewählten Inflations- und Abzugsannahmen. Unbekannte weitere Einkünfte sind darin nicht enthalten. Eine negative Differenz wird als 0 € angezeigt; daraus folgt keine Garantie für eine ausreichende Vorsorge.</p><p>Bruttowerte aus der Renteninformation werden nur über die sichtbaren Modellannahmen in ein beispielhaftes verfügbares Einkommen in heutiger Kaufkraft umgerechnet. Individuelle Steuern, Versicherungsbeiträge, Rentenanpassungen und mögliche Abschläge werden hier nicht berechnet. Vermögen und Sparraten werden nicht in eine monatliche Rente umgerechnet.</p><p>Die Darstellung des zukünftigen Budgets nutzt die angegebene Inflationsannahme (standardmäßig beispielhaft 2 % pro Jahr). Das ist ein Rechenbeispiel, keine Prognose. Künftige Rentenerhöhungen werden dabei nicht geschätzt.</p><a href="https://www.deutsche-rentenversicherung.de/SharedDocs/Downloads/DE/Broschueren/national/die_renteninformation_mehr_wissen.pdf?__blob=publicationFile&amp;v=3" target="_blank" rel="noopener noreferrer">Renteninformation verstehen – Deutsche Rentenversicherung</a></details>
+    <a id="gv-appointment" href="/termin/?typ=rentenluecke" class="gv-primary gv-appointment">Meine Rentenlücke mit Sascha genauer berechnen</a>
+    <p class="gv-hint">Kostenloses und unverbindliches Erstgespräch.</p>
+    <section id="gv-share"><h4>Kennst du jemanden, der seine Rente auch mal checken sollte?</h4><p>Teile den kostenlosen Rentencheck. Dein Ergebnis und deine Angaben werden nicht mitgeteilt.</p>
+      <a id="gv-whatsapp" class="gv-share-button" target="_blank" rel="noopener noreferrer">Per WhatsApp teilen</a><button id="gv-copy" type="button" class="gv-share-button">Link kopieren</button>
+      <label for="gv-share-link">Dein Link zum Weitergeben</label><input id="gv-share-link" readonly=""><p id="gv-share-message" role="status" aria-live="polite"></p>
+    </section>
+    <button id="gv-edit" type="button" class="gv-share-button">Angaben ändern</button>
+  </section>
+</div>
+<style>
+#gv-rentencheck{max-width:760px;margin:0 auto;padding:38px 28px;background:#161616;border:1px solid #2a2a2a;color:#fff;border-radius:18px;font:16px/1.55 Arial,sans-serif}
+#gv-rentencheck *{box-sizing:border-box}#gv-rentencheck [hidden]{display:none!important}
+#gv-rentencheck h2{font-size:32px;line-height:1.2;text-align:center;margin:10px 0 18px}
+#gv-rentencheck h3{font-size:24px;line-height:1.35;margin:22px 0}#gv-rentencheck h4{font-size:20px;margin-bottom:12px}
+#gv-rentencheck .gv-brand{color:#e5b94f;font-weight:bold;letter-spacing:1px;text-align:center}
+#gv-rentencheck .gv-subtitle{color:#ddd;text-align:center}#gv-progress-info{text-align:center;font-size:13px;color:#bbb}
+#gv-rentencheck .gv-progress-bg{height:7px;background:#333;border-radius:10px;overflow:hidden;margin-bottom:28px}
+#gv-progress{width:16.667%;height:100%;background:#e5b94f;transition:width .2s}
+#gv-rentencheck label{display:block;margin:18px 0 8px}#gv-rentencheck input:not([type=checkbox]),#gv-rentencheck select{width:100%;padding:14px;border:1px solid #666;border-radius:8px;background:#fff;color:#111;font:16px Arial,sans-serif;min-height:50px}
+#gv-rentencheck .gv-hint{font-size:13px;color:#bbb}
+#gv-rentencheck button,#gv-rentencheck .gv-primary{font: bold 16px/1.4 Arial,sans-serif;cursor:pointer;border-radius:9px;padding:15px 18px}
+#gv-rentencheck .gv-primary{display:block;background:#e5b94f;color:#111!important;border:0;text-align:center;text-decoration:none;margin-top:20px}
+#gv-rentencheck .gv-navigation{display:flex;gap:12px;align-items:center}#gv-next{flex:1}#gv-back{background:transparent;border:1px solid #555;color:#ddd;margin-top:20px}
+#gv-rentencheck button:disabled{opacity:.6;cursor:default}#gv-question-error{color:#ffb8ae}
+#gv-rentencheck .gv-result-box{padding:24px 20px;background:#191919;border:1px solid #555;border-radius:12px;text-align:center}
+#gv-gap-number{font-size:44px;font-weight:bold;color:#e5b94f;line-height:1.25}
+#gv-rentencheck .gv-disclaimer{border-left:3px solid #e5b94f;padding:12px 18px;margin:20px 0;background:#1a1a1a;font-size:14px}
+#gv-rentencheck .gv-disclaimer p{margin-bottom:0}#gv-breakdown{padding:18px;background:#191919;border-radius:10px}
+#gv-breakdown dt{color:#bbb;font-size:13px;margin-top:12px}#gv-breakdown dd{margin:0;font-weight:bold}
+#gv-insights{padding-left:22px}#gv-insights li{margin:12px 0}
+#gv-rentencheck details{border:1px solid #444;padding:16px;border-radius:10px;margin:20px 0}#gv-rentencheck summary{cursor:pointer;color:#e5b94f;font-weight:bold}
+#gv-rentencheck details a{color:#e5b94f}#gv-rentencheck .gv-consent{display:flex;gap:12px;font-size:14px;align-items:flex-start}#gv-consent{width:20px;height:20px;flex-shrink:0}
+#gv-share{border-top:1px solid #444;padding-top:12px;margin-top:28px}
+#gv-rentencheck .gv-share-button{display:block;width:100%;background:#222;border:1px solid #e5b94f;color:#fff;text-align:center;text-decoration:none;padding:14px;border-radius:8px;margin:12px 0;font-weight:bold}
+#gv-form-message,#gv-share-message{color:#e5b94f}
+#gv-rentencheck :focus-visible{outline:2px solid #e5b94f;outline-offset:3px}
+@media(max-width:600px){#gv-rentencheck{padding:28px 18px}#gv-rentencheck h2{font-size:27px}#gv-rentencheck h3{font-size:21px}#gv-gap-number{font-size:36px}.gv-navigation{flex-wrap:wrap}}
+</style>
+<script>
+// Gross amounts use an explicit scenario, never an individual tax calculation.
+function gvEstimate(input) {
+  function amount(value, name, max) {
+    if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > max)
+      throw new Error("Bitte prüfe die Angabe: " + name + ".");
+    return value;
+  }
+  const age = amount(input.age, "Alter", 100);
+  const retirementAge = amount(input.retirement_age, "Rentenbeginn", 100);
+  if (!Number.isInteger(age) || !Number.isInteger(retirementAge) || age < 18 || retirementAge <= age)
+    throw new Error("Der geplante Rentenbeginn muss nach deinem heutigen Alter liegen.");
+  const budget = amount(input.budget, "Monatsbudget", 50000);
+  if (budget < 100) throw new Error("Bitte gib ein Monatsbudget von mindestens 100 € an.");
+  if (!["net_today","gross_future","unknown"].includes(input.pension_mode))
+    throw new Error("Bitte wähle aus, welche Rentenangabe du hast.");
+  if (!["known","unknown"].includes(input.extra_mode))
+    throw new Error("Bitte wähle aus, ob du deine weiteren Einkünfte kennst.");
+  if (!["overview","gap","contracts"].includes(input.goal))
+    throw new Error("Bitte wähle dein wichtigstes Anliegen.");
+  const pension = input.pension_mode === "unknown" ? null : amount(input.pension, "Rente", 50000);
+  const extra = input.extra_mode === "unknown" ? null : amount(input.extra, "Weitere Einkünfte", 50000);
+  const capital = input.capital == null ? null : amount(input.capital,"Vorsorgevermögen",10000000);
+  const savings = input.savings == null ? null : amount(input.savings,"Sparrate",50000);
+  const years = retirementAge - age;
+  const inflation = input.pension_mode === "gross_future"
+    ? amount(input.inflation_percent ?? 2,"Inflationsannahme",10)/100 : 0.02;
+  const deductions = input.pension_mode === "gross_future"
+    ? amount(input.deduction_percent ?? 20,"Abzugsannahme",60)/100 : 0;
+  const pensionToday = input.pension_mode === "gross_future"
+    ? pension * (1-deductions) / Math.pow(1+inflation,years)
+    : input.pension_mode === "net_today" ? pension : null;
+  const gap = input.pension_mode === "net_today" && extra !== null
+    ? Math.max(0, budget - pension - extra) : null;
+  const scenarioGap = pensionToday === null ? null : Math.max(0,budget-pensionToday-(extra ?? 0));
+  return {
+    age, retirement_age:retirementAge, years, budget,
+    pension_mode:input.pension_mode,pension,extra_mode:input.extra_mode,extra,
+    capital,savings,goal:input.goal,
+    gap, known_income:input.pension_mode === "net_today" ? pension + (extra || 0) : null,
+    scenario_gap:scenarioGap,scenario_pension_today:pensionToday,
+    inflation_percent:inflation*100,deduction_percent:deductions*100,
+    excludes_unknown_extra:extra===null,
+    // An explicit illustration, not an inflation forecast.
+    illustrative_inflation:inflation,
+    illustrative_future_budget:Math.round(budget * Math.pow(1+inflation,years)),
+    contributions_without_returns:savings === null ? null : Math.round(savings * 12 * years)
+  };
+}
+
+const GV_URL=GV.fn("save-rentencheck");
+const GV_KEY=GV.KEY;
+const gvRoot=document.getElementById("gv-rentencheck");
+const gvEl=id=>gvRoot.querySelector("#"+id);
+const gvIncoming=new URL(window.location.href).searchParams.get("gv_ref")||"";
+const gvReferral=/^rc_[a-f0-9]{32}$/.test(gvIncoming)?gvIncoming:null;
+let gvStep=1,gvResult=null,gvBusy=false,gvSaved=false,gvShareUrl="",gvPersonalCode=null;
+const gvMoney=value=>new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(value);
+function gvNumber(id,optional=false){const field=gvEl(id);if(field.value.trim()===""){if(optional)return null;throw new Error("Bitte fülle „"+gvRoot.querySelector('label[for="'+id+'"]').textContent+"“ aus.");}if(!field.validity.valid)throw new Error("Bitte prüfe den Betrag oder das Alter.");return Number(field.value);}
+function gvInput(){return{age:gvNumber("gv-age"),retirement_age:gvNumber("gv-retirement"),budget:gvNumber("gv-budget"),pension_mode:gvEl("gv-pension-mode").value,pension:gvEl("gv-pension-mode").value==="unknown"?null:gvNumber("gv-pension"),extra_mode:gvEl("gv-extra-mode").value,extra:gvEl("gv-extra-mode").value==="unknown"?null:gvNumber("gv-extra"),capital:gvNumber("gv-capital",true),savings:gvNumber("gv-savings",true),inflation_percent:gvEl("gv-pension-mode").value==="gross_future"?gvNumber("gv-inflation"):2,deduction_percent:gvEl("gv-pension-mode").value==="gross_future"?gvNumber("gv-deductions"):20,goal:gvEl("gv-goal").value};}
+function gvShowStep(step){gvStep=step;gvRoot.querySelectorAll(".gv-step").forEach(el=>el.hidden=Number(el.dataset.step)!==step);gvEl("gv-back").hidden=step===1;gvEl("gv-progress-info").textContent="Schritt "+step+" von 6";gvEl("gv-progress").style.width=(step/6*100)+"%";gvEl("gv-next").textContent=step===6?"Meine Einschätzung anzeigen →":"Weiter →";gvEl("gv-question-error").textContent="";}
+function gvValidateStep(){
+  const section=gvRoot.querySelector('[data-step="'+gvStep+'"]');
+  for(const field of section.querySelectorAll("input")){if(field.parentElement.hidden)continue;if(!field.checkValidity()){field.reportValidity();return false;}}
+  if(gvStep===1){const a=gvNumber("gv-age"),r=gvNumber("gv-retirement");if(r<=a)throw new Error("Bitte wähle einen Rentenbeginn nach deinem heutigen Alter.");}
+  if(gvStep===3&&gvEl("gv-pension-mode").value!=="unknown")gvNumber("gv-pension");
+  if(gvStep===4&&gvEl("gv-extra-mode").value==="known")gvNumber("gv-extra");
+  return true;
+}
+gvEl("gv-pension-mode").addEventListener("change",()=>{
+  const mode=gvEl("gv-pension-mode").value;gvEl("gv-pension-field").hidden=mode==="unknown";gvEl("gv-pension").required=mode!=="unknown";gvEl("gv-scenario-settings").hidden=mode!=="gross_future";
+  gvEl("gv-pension-label").textContent=mode==="gross_future"?"Voraussichtliche monatliche Bruttorente in Euro":"Verfügbarer Monatsbetrag in Euro – in heutiger Kaufkraft";
+  gvEl("gv-pension-help").textContent=mode==="gross_future"?"Nutze die hochgerechnete Regelaltersrente ohne künftige Rentenanpassungen, nicht die Erwerbsminderungsrente. Dieser Bruttobetrag enthält keine Abzüge und wird deshalb nicht direkt von deinem Monatsbudget abgezogen. Für die Beispielrechnung werden die oben sichtbaren Annahmen verwendet. Ein abweichender Rentenbeginn muss persönlich geprüft werden.":mode==="net_today"?"Nur wählen, wenn Steuern, Versicherungsbeiträge und Kaufkraft bereits in der Schätzung berücksichtigt wurden. Der Betrag aus der Renteninformation allein erfüllt das nicht.":"Du kannst auch ohne diese Angabe weitermachen. Wir erfinden keine Rentenhöhe.";
+});
+gvEl("gv-extra-mode").addEventListener("change",()=>{const known=gvEl("gv-extra-mode").value==="known";gvEl("gv-extra-field").hidden=!known;gvEl("gv-extra").required=known;});
+gvEl("gv-questions").addEventListener("submit",event=>{event.preventDefault();try{if(!gvValidateStep())return;if(gvStep<6){gvShowStep(gvStep+1);return;}gvResult=gvEstimate(gvInput());if(gvSaved){gvRenderResult();}else{gvEl("gv-questions").hidden=true;gvEl("gv-contact-panel").hidden=false;gvEl("gv-progress-info").textContent="Deine Einschätzung ist bereit";gvEl("gv-firstname").focus();}}catch(error){gvEl("gv-question-error").textContent=error.message;}});
+gvEl("gv-back").addEventListener("click",()=>gvShowStep(gvStep-1));
+function gvRenderResult(){
+  const r=gvResult;gvEl("gv-questions").hidden=true;gvEl("gv-result").hidden=false;gvEl("gv-progress-info").textContent="Deine erste Einschätzung";gvEl("gv-result").focus();
+  const displayGap=r.gap??r.scenario_gap;
+  gvEl("gv-gap-label").textContent=r.gap===null?(r.scenario_gap===null?"Dein Monatsbudget im Rechenbeispiel":"Geschätzte monatliche Rentenlücke im Rechenbeispiel"):"Geschätzte monatliche Rentenlücke";
+  gvEl("gv-gap-number").textContent=displayGap===null?gvMoney(r.illustrative_future_budget):gvMoney(displayGap);
+  gvEl("gv-gap-text").textContent=r.gap===null?(r.scenario_gap===null?"So viel wäre bei der beispielhaften Inflationsannahme monatlich nötig, um dein heutiges Wunschbudget beim geplanten Rentenbeginn zu erreichen. Das ist dein Budget, keine Rentenlücke. Ohne Rentenangabe bleibt deine Lücke offen.":"Diese Beispiel-Differenz beruht auf den unten genannten Modellannahmen. "+(r.excludes_unknown_extra?"Weitere Einkünfte sind unbekannt und in dieser Beispiel-Differenz nicht enthalten; sie könnten die Lücke verringern.":"Die angegebenen weiteren verfügbaren Einkünfte sind enthalten.")):r.gap>0?"Dieser Betrag fehlt monatlich zwischen deinem Wunschbudget und deinen angegebenen Alterseinkünften – in heutiger Kaufkraft.":"Deine angegebenen Alterseinkünfte decken dein Wunschbudget rechnerisch. Ob die Angaben realistisch und vollständig sind, muss Sascha genauer prüfen.";
+  const rows=[["Dein gewünschtes Monatsbudget",gvMoney(r.budget)+" in heutiger Kaufkraft"],["Dein geplanter Rentenbeginn",r.retirement_age+" Jahre – noch "+r.years+" Jahre"]];
+  if(r.pension_mode!=="unknown")rows.push([r.pension_mode==="net_today"?"Verfügbare Rente laut deiner Schätzung":"Angegebene Bruttorente (nicht direkt vergleichbar)",gvMoney(r.pension)]);
+  if(r.pension_mode==="gross_future")rows.push(["Angenommene Inflation",r.inflation_percent+" % pro Jahr"],["Angenommene Abzüge",r.deduction_percent+" % des Bruttobetrags"],["Verfügbare Rente im Rechenbeispiel",gvMoney(r.scenario_pension_today)+" in heutiger Kaufkraft"]);
+  rows.push(["Weitere verfügbare monatliche Einkünfte",r.extra===null?"Noch unbekannt":gvMoney(r.extra)+" in heutiger Kaufkraft"]);
+  if(r.capital!==null)rows.push(["Vorhandenes Vorsorgevermögen (separat)",gvMoney(r.capital)]);
+  if(r.savings!==null)rows.push(["Deine monatliche Sparrate (separat)",gvMoney(r.savings)]);
+  const dl=gvEl("gv-breakdown");dl.replaceChildren();for(const [label,value] of rows){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}
+  const insights=[];
+  if(r.gap!==null&&r.gap>0)insights.push("Deine geschätzte monatliche Lücke entspricht "+gvMoney(r.gap*12)+" pro Jahr. Das ist keine Aussage darüber, wie viel du heute sparen musst.");
+  if(r.pension_mode==="gross_future")insights.push("Für dieses Rechenbeispiel wurden "+r.deduction_percent+" % vom Bruttobetrag abgezogen und der verbleibende Betrag mit "+r.inflation_percent+" % jährlicher Inflation auf heutige Kaufkraft umgerechnet. Künftige Rentenerhöhungen und individuelle Abschläge sind nicht berechnet. Sascha muss die tatsächlichen Werte prüfen.");
+  if(r.pension_mode==="unknown")insights.push("Besorge deine aktuelle Renteninformation oder eine entsprechende Auskunft zu deiner Versorgung. Damit kann Sascha deine erwarteten Alterseinkünfte einordnen.");
+  if(r.extra===null)insights.push("Prüfe die erwarteten Auszahlungen deiner zusätzlichen Vorsorge. Sie bleiben als unbekannt markiert. Die Beispiel-Differenz berücksichtigt sie nicht; sobald sie geklärt sind, kann sich das Ergebnis ändern.");
+  insights.push("Bei beispielhaft "+r.inflation_percent+" % Inflation pro Jahr bräuchtest du in "+r.years+" Jahren rund "+gvMoney(r.illustrative_future_budget)+" monatlich für die Kaufkraft deiner heutigen "+gvMoney(r.budget)+". Das ist ein Rechenbeispiel, keine Prognose.");
+  if(r.savings!==null)insights.push("Wenn du deine Sparrate von "+gvMoney(r.savings)+" bis zum geplanten Rentenbeginn unverändert fortsetzt, zahlst du insgesamt "+gvMoney(r.contributions_without_returns)+" ein. Ohne Rendite, Kosten oder Kaufkraftanpassung; daraus wurde keine Zusatzrente berechnet.");
+  insights.push(r.goal==="contracts"?"Dein nächster Schritt: Stelle Vertragsübersichten und Leistungsprognosen zusammen. Sascha kann prüfen, welche Bausteine bereits in deinen Zahlen enthalten sind.":"Dein nächster Schritt: Halte deine Renteninformation und Vorsorgeübersichten bereit. Sascha kann die Annahmen prüfen und deine tatsächliche Rentenlücke genauer berechnen.");
+  const list=gvEl("gv-insights");list.replaceChildren();for(const text of insights){const li=document.createElement("li");li.textContent=text;list.append(li);}
+  gvPrepareShare(gvPersonalCode);
+}
+function gvPrepareShare(code){const url=new URL(window.location.href);url.search="";url.hash="";if(typeof code==="string"&&/^rc_[a-f0-9]{32}$/.test(code))url.searchParams.set("gv_ref",code);gvShareUrl=url.href;gvEl("gv-share-link").value=gvShareUrl;gvEl("gv-whatsapp").href="https://wa.me/?text="+encodeURIComponent("Wie sieht es bei deiner Rente aus? Hier kannst du kostenlos eine erste Einschätzung bekommen: "+gvShareUrl);}
+gvEl("gv-copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(gvShareUrl);gvEl("gv-share-message").textContent="Link kopiert!";}catch(_){gvEl("gv-share-link").focus();gvEl("gv-share-link").select();gvEl("gv-share-message").textContent="Bitte kopiere den markierten Link manuell.";}});
+gvEl("gv-edit").addEventListener("click",()=>{if(gvBusy)return;if(gvSaved)gvEl("gv-form-message").textContent="Hinweis: Geänderte Angaben dienen nur deiner eigenen Rechnung. Gespeichert bleibt deine erste Übermittlung – Abweichungen besprechen wir im Termin.";gvResult=null;gvEl("gv-submit-button").disabled=false;gvEl("gv-result").hidden=true;gvEl("gv-questions").hidden=false;gvShowStep(1);});
+gvEl("gv-contact-form").addEventListener("submit",async event=>{
+  event.preventDefault();if(gvBusy||gvSaved||!gvResult)return;const form=gvEl("gv-contact-form");if(!form.reportValidity())return;
+  const firstname=gvEl("gv-firstname").value.trim(),lastname="",email=gvEl("gv-email").value.trim();
+  if(!firstname){gvEl("gv-form-message").textContent="Bitte gib deinen Vornamen ein.";return;}
+  gvBusy=true;gvEl("gv-submit-button").disabled=true;gvEl("gv-edit").disabled=true;gvEl("gv-form-message").textContent="Deine Angaben werden gespeichert …";
+  const r=gvResult;const goals={overview:"Überblick erhalten",gap:"Rentenlücke genauer berechnen",contracts:"Bestehende Vorsorge prüfen"};
+  const payload={website:gvEl("gv-website").value,check_version:2,assessment:r,contact_requested:true,referred_by_code:gvReferral,firstname,lastname,email,
+    alter:r.age+" Jahre; geplanter Rentenbeginn: "+r.retirement_age,
+    vorsorge:"Rentenangabe: "+r.pension_mode,
+    sparrate:r.savings===null?"Unbekannt":gvMoney(r.savings),
+    bedarf:"Wunschbudget: "+gvMoney(r.budget)+" in heutiger Kaufkraft. "+(r.gap===null?"Rentenlücke noch offen.":"Geschätzte monatliche Rentenlücke: "+gvMoney(r.gap)+"."),
+    prioritaet:goals[r.goal],ruhestand:["Monatsbudget in heutiger Kaufkraft: "+gvMoney(r.budget)],
+    alter_score:0,beruf_score:0,lebenssituation_score:0,vorsorge_score:0,sparrate_score:0,ruhestand_score:0,bedarf_score:0,lead_score:0};
+  try{const response=await fetch(GV_URL,{method:"POST",headers:GV.headers(),body:JSON.stringify(payload)});const data=await response.json();if(!response.ok||!data.success)throw new Error("save failed");gvSaved=true;gvPersonalCode=data.share_code;{const q=new URLSearchParams({typ:"rentenluecke",name:firstname,email:email,lead:data.id||""});gvEl("gv-appointment").href="/termin/?"+q.toString();}gvEl("gv-contact-panel").hidden=true;gvRenderResult();gvPrepareShare(data.share_code);gvEl("gv-form-message").textContent="Deine Angaben sind für Sascha gespeichert. Deine Einschätzung bekommst du auch per E-Mail. Einen Termin kannst du über den Button oben vereinbaren.";}
+  catch(_){gvEl("gv-form-message").textContent="Speichern hat leider nicht funktioniert. Deine Eingaben bleiben erhalten. Bitte versuche es erneut.";gvEl("gv-submit-button").disabled=false;}
+  finally{gvBusy=false;gvEl("gv-edit").disabled=false;}
+});
+gvEl("gv-gate-back").addEventListener("click",()=>{if(gvBusy)return;gvEl("gv-contact-panel").hidden=true;gvEl("gv-questions").hidden=false;gvShowStep(6);});
+gvShowStep(1);
+</script>
+
+</div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© <span data-year></span> G€LDVERSTÄNDLICH · Sascha Stade</span>
+<nav aria-label="Rechtliches"><a href="/termin/">Termin</a><a href="/teilnahmebedingungen/">Teilnahmebedingungen</a><a href="/datenschutz/">Datenschutz</a><a href="/impressum/">Impressum</a></nav>
+</div></footer>
+</body>
+</html>

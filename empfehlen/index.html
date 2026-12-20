@@ -90,7 +90,7 @@
         <button id="gv-copy-text" class="btn btn-ghost btn-block" type="button" hidden style="margin-top:12px">📋 Text kopieren (z. B. für deinen Status)</button>
         <div id="gv-mylink" class="card" hidden style="margin-top:18px;text-align:left">
           <strong>⭐ Dein persönlicher Empfehlungslink</strong>
-          <p class="small muted" style="margin:6px 0 10px">Speichere ihn dir als Lesezeichen: Beim nächsten Mal musst du nur noch den Vornamen eintippen. Er ist nur für dich – bitte nicht weitergeben.</p>
+          <p class="small muted" style="margin:6px 0 10px">Du bekommst ihn auch per E-Mail. Beim nächsten Mal musst du darüber nur noch den Vornamen eintippen. Er ist nur für dich – bitte nicht weitergeben.</p>
           <input id="gv-mylink-input" class="input" type="text" readonly>
           <button id="gv-mylink-copy" class="btn btn-ghost btn-block" type="button" style="margin-top:10px">📋 Link kopieren</button>
         </div>
@@ -131,6 +131,10 @@
   const ss = { get:k=>{try{return sessionStorage.getItem(k)}catch(_){return null}}, set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(_){}}, del:k=>{try{sessionStorage.removeItem(k)}catch(_){}} };
   const ls = { get:k=>{try{return localStorage.getItem(k)}catch(_){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}, del:k=>{try{localStorage.removeItem(k)}catch(_){}} };
   const TOKEN_RE = /^pt_[0-9a-f]{32}$/;
+  // Auf dem Handy WhatsApp direkt per App-Link öffnen (wa.me verliert dort teils den vorbereiteten Text)
+  const MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const waLink = text => (MOBILE ? "whatsapp://send?text=" : "https://wa.me/?text=") + encodeURIComponent(text);
+  const openWa = url => { if (url.startsWith("whatsapp:")) location.href = url; else window.open(url, "_blank"); };
   let token = "", mode = "person";
 
   // Persönlicher Link: ?k=TOKEN merken und Adresse säubern
@@ -213,7 +217,7 @@
     }
     if (!$("gv-terms").checked) return msg.textContent = "⚠️ Bitte bestätige die Teilnahmebedingungen.";
 
-    const tab = window.open("about:blank", "_blank");
+    const tab = MOBILE ? null : window.open("about:blank", "_blank");
     btn.disabled = true; btn.textContent = "Einen Moment bitte …"; msg.className = "msg"; msg.textContent = "Einen Moment bitte …";
     try {
       const payload = { accepted_terms:true, website:$("gv-website").value, share_mode: mode };
@@ -229,14 +233,15 @@
         : location.origin + "/hallo/?ref=" + encodeURIComponent(data.referral_code) + "&rid=" + encodeURIComponent(data.referral_id);
       const vorn = (name || $("gv-me-name").textContent || "").split(/\s+/)[0];
       const text = textFor(mode, stil, vorname, link, vorn);
-      const wa = "https://wa.me/?text=" + encodeURIComponent(text);
+      const wa = waLink(text);
 
       if (!token) { ss.set(S.name, name); ss.set(S.email, email); }
       ss.set(S.wa, wa); ss.set(S.txt, text); ss.set(S.lead, mode === "person" ? vorname : ""); ss.set(S.created, "1"); ss.set(S.opened, "1");
       erfolg(mode === "person" ? "Empfehlung für " + vorname + " erstellt!" : "Dein Link zum Teilen ist fertig!",
              mode === "person" ? "Sende " + vorname + " jetzt die vorbereitete Nachricht in WhatsApp." : "Teile die Nachricht in einem Chat, einer Gruppe oder kopiere den Text für deinen Status.");
       freischalten();
-      if (tab && !tab.closed) tab.location.href = wa;
+      if (MOBILE) location.href = wa;
+      else if (tab && !tab.closed) tab.location.href = wa;
       else $("gv-erfolg-text").textContent = "Gespeichert. Öffne WhatsApp bitte über den Button unten.";
     } catch (err) {
       if (tab && !tab.closed) tab.close();
@@ -248,7 +253,7 @@
 
   $("gv-whatsapp-button").addEventListener("click", () => {
     const wa = ss.get(S.wa); if (!wa) return;
-    ss.set(S.opened, "1"); freischalten(); window.open(wa, "_blank");
+    ss.set(S.opened, "1"); freischalten(); openWa(wa);
   });
   async function copy(text, btn, label){
     try { await navigator.clipboard.writeText(text); btn.textContent = "✓ Kopiert"; }

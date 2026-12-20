@@ -142,8 +142,9 @@
   async function decide(decision){
     const msg = $("gv-meldung");
     const waText = "Hi Sascha! 😊\nich habe mir dein Vorstellungsvideo angeschaut und würde mich gerne mal unverbindlich mit dir austauschen. Du darfst dich gerne bei mir melden.\n\nViele Grüße!\nMeine Empfehlungs-ID: " + (CODE || "nicht vorhanden");
-    const waUrl = "https://wa.me/" + GV.WHATSAPP + "?text=" + encodeURIComponent(waText);
-    const tab = decision === "allow" ? window.open("about:blank", "_blank") : null;
+    const MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const waUrl = MOBILE ? "whatsapp://send?phone=" + GV.WHATSAPP + "&text=" + encodeURIComponent(waText) : "https://wa.me/" + GV.WHATSAPP + "?text=" + encodeURIComponent(waText);
+    const tab = decision === "allow" && !MOBILE ? window.open("about:blank", "_blank") : null;
     if (!ID && OPEN && decision === "decline") { if (tab) tab.close(); msg.className = "msg ok"; msg.textContent = "✓ Alles klar. Ich werde dich nicht kontaktieren. Es wurden keine Daten von dir gespeichert."; $("gv-allow").hidden = true; $("gv-open-name-wrap").hidden = true; return; }
     const openName = OPEN && !ID ? $("gv-open-name").value.trim() : "";
     if (!ID && OPEN && !openName) { if (tab) tab.close(); msg.className = "msg err"; msg.textContent = "⚠️ Bitte gib kurz deinen Vornamen ein."; $("gv-open-name").focus(); return; }
@@ -155,7 +156,7 @@
       if (decision === "allow") {
         msg.className = "msg ok";
         msg.innerHTML = '✅ Danke! Bitte sende jetzt die vorbereitete WhatsApp-Nachricht ab, damit ich dir antworten kann. <a href="' + waUrl + '" target="_blank" rel="noopener">WhatsApp erneut öffnen</a>';
-        if (tab && !tab.closed) tab.location.href = waUrl; else window.open(waUrl, "_blank");
+        if (MOBILE) location.href = waUrl; else if (tab && !tab.closed) tab.location.href = waUrl; else window.open(waUrl, "_blank");
         $("gv-allow").textContent = "✓ Zustimmung gespeichert"; $("gv-decline").hidden = true;
         if (!d.has_contact) $("gv-contact-extra").hidden = false;
         $("gv-termin").hidden = false;

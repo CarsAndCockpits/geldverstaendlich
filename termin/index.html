@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0c0c0c">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=3">
-<script src="/assets/site.js?v=3"></script>
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script src="/assets/site.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -61,7 +61,7 @@
 
   let ref = p.get("ref") || "", rid = p.get("rid") || "";
   try { ref = ref || sessionStorage.getItem("gv_referral_code") || ""; rid = rid || sessionStorage.getItem("gv_referral_id") || ""; } catch(_) {}
-  const quelle = rid ? "empfehlung" : (typ === "rentenluecke" ? "rentencheck" : "direkt");
+  const quelle = rid ? "empfehlung" : (typ === "rentenluecke" ? "rentencheck" : (GV.quelle ? GV.quelle() : "direkt"));
 
   document.getElementById("cal-load").addEventListener("click", () => {
     const box = document.getElementById("cal-box");

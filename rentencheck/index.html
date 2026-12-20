@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0c0c0c">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=3">
-<script src="/assets/site.js?v=3"></script>
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script src="/assets/site.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -253,7 +253,7 @@ gvEl("gv-contact-form").addEventListener("submit",async event=>{
   if(!firstname){gvEl("gv-form-message").textContent="Bitte gib deinen Vornamen ein.";return;}
   gvBusy=true;gvEl("gv-submit-button").disabled=true;gvEl("gv-edit").disabled=true;gvEl("gv-form-message").textContent="Deine Angaben werden gespeichert …";
   const r=gvResult;const goals={overview:"Überblick erhalten",gap:"Rentenlücke genauer berechnen",contracts:"Bestehende Vorsorge prüfen"};
-  const payload={website:gvEl("gv-website").value,check_version:2,assessment:r,contact_requested:true,referred_by_code:gvReferral,firstname,lastname,email,
+  const payload={quelle:(GV.quelle?GV.quelle():null),website:gvEl("gv-website").value,check_version:2,assessment:r,contact_requested:true,referred_by_code:gvReferral,firstname,lastname,email,
     alter:r.age+" Jahre; geplanter Rentenbeginn: "+r.retirement_age,
     vorsorge:"Rentenangabe: "+r.pension_mode,
     sparrate:r.savings===null?"Unbekannt":gvMoney(r.savings),

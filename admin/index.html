@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0c0c0c">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=3">
-<script src="/assets/site.js?v=3"></script>
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script src="/assets/site.js?v=4"></script>
 
 <style id="gv-mobile-redesign">
 .gv-tab-count{display:inline-block;min-width:20px;padding:1px 6px;margin-left:4px;border-radius:999px;background:#e5b94f;color:#111;font-size:11px;font-weight:800}
@@ -266,6 +266,7 @@
           <div class="gv-card gv-info"><span>Abgeschlossen</span><strong id="rc-info">0</strong></div>
           <div class="gv-card gv-blue"><span>Neu</span><strong id="rc-new">0</strong></div>
         </div>
+        <p id="rc-quellen" style="margin:-4px 0 14px;color:#b9b4a8;font-size:13px;line-height:1.5"></p>
 
         <div class="gv-panel gv-table-panel gv-desktop-renten">
           <div class="gv-table-head">
@@ -929,6 +930,7 @@ function gvRenderRentenKPIs(){
   document.getElementById("rc-warm").textContent=gvRentenData.filter(x=>gvStatus(x)==="Termin vereinbart").length;
   document.getElementById("rc-info").textContent=gvRentenData.filter(x=>gvStatus(x)==="Abgeschlossen").length;
   document.getElementById("rc-new").textContent=gvRentenData.filter(x=>gvStatus(x)==="Neu").length;
+  const box=document.getElementById("rc-quellen");if(box){const c={};gvRentenData.forEach(x=>{const k=x.referred_by?"Weitergeleiteter Rentencheck":gvQuelleLabel(x.quelle);c[k]=(c[k]||0)+1});const e=Object.entries(c).sort((a,b)=>b[1]-a[1]);box.innerHTML=e.length?"<strong>Herkunft:</strong> "+e.map(([k,v])=>gvEscape(k)+" "+v).join(" · "):"";}
 }
 function gvFilterRenten(search,filter){
   return gvRentenData.filter(item=>{
@@ -1155,7 +1157,9 @@ function gvEscapeAttribute(value){return String(value??"").replaceAll("\\","\\\\
 let gvRentenLoadError="";
 function gvRentenName(item){return item?((item.firstname||"")+" "+(item.lastname||"")).trim()||item.email||"Unbekannter Kontakt":"Empfehlungsgeber nicht verfügbar";}
 function gvRentenParent(item){return item.referred_by?gvRentenData.find(x=>String(x.id)===String(item.referred_by)):null;}
-function gvRentenOrigin(item){return !item.referred_by?"Direkter Rentencheck":gvRentenName(gvRentenParent(item));}
+const GV_QUELLEN={tiktok:"TikTok",instagram:"Instagram",facebook:"Facebook",google:"Google",bing:"Bing",empfehlung:"Empfehlung","rentencheck-link":"Weitergeleiteter Rentencheck",direkt:"Direkt",whatsapp:"WhatsApp",youtube:"YouTube",linkedin:"LinkedIn",verweis:"Andere Website"};
+function gvQuelleLabel(q){return GV_QUELLEN[q]||(q?q.charAt(0).toUpperCase()+q.slice(1):"Direkt");}
+function gvRentenOrigin(item){return !item.referred_by?gvQuelleLabel(item.quelle):gvRentenName(gvRentenParent(item));}
 function gvRentenOutcome(item){return item.status==="Abgeschlossen"?"Kunde / abgeschlossen":item.status==="Termin vereinbart"?"Termin vereinbart":item.status==="Kontaktiert"?"Kontaktiert":"Neu";}
 function gvRentenResultLabel(item){
   const a=item.assessment;if(!a)return "Score: "+(item.gesamt_score??"–");

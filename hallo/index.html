@@ -141,7 +141,7 @@
   }
   async function decide(decision){
     const msg = $("gv-meldung");
-    const waText = "Hi Sascha! 😊\nich habe mir dein Vorstellungsvideo angeschaut und würde mich gerne mal unverbindlich mit dir austauschen. Du darfst dich gerne bei mir melden.\n\nViele Grüße!\nMeine Empfehlungs-ID: " + (CODE || "nicht vorhanden");
+    const waText = "Hi Sascha! 😊\nich habe mir dein Vorstellungsvideo angeschaut und würde mich gerne mal unverbindlich mit dir austauschen. Du darfst dich gerne bei mir melden.\n\nViele Grüße!\nEmpfehlungscode: " + (CODE || "nicht vorhanden");
     const MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     const waUrl = MOBILE ? "whatsapp://send?phone=" + GV.WHATSAPP + "&text=" + encodeURIComponent(waText) : "https://wa.me/" + GV.WHATSAPP + "?text=" + encodeURIComponent(waText);
     const tab = decision === "allow" && !MOBILE ? window.open("about:blank", "_blank") : null;

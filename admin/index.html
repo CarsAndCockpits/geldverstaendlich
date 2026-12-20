@@ -131,6 +131,7 @@
             </div>
             <div class="gv-tools">
               <button class="gv-existing-customer-button" type="button" onclick="gvOpenExistingCustomer()">💬 Bestandskunden anschreiben</button>
+              <button class="gv-existing-customer-button" type="button" onclick="gvOpenQrCard()">📱 QR-Code zeigen</button>
               <input id="gv-search" type="text" placeholder="🔎 Suchen …" oninput="gvRenderTable()">
               <select id="gv-filter" onchange="gvRenderTable()">
                 <option value="all">Alle Status</option>
@@ -153,6 +154,7 @@
             <div><h2>Aktuelle Empfehlungen</h2><p>Deine Empfehlungen auf einen Blick.</p></div>
           </div>
           <button class="gv-existing-customer-button gv-existing-mobile" type="button" onclick="gvOpenExistingCustomer()">💬 Bestandskunden anschreiben</button>
+          <button class="gv-existing-customer-button gv-existing-mobile" type="button" onclick="gvOpenQrCard()">📱 QR-Code zeigen</button>
           <div class="gv-mobile-tools">
             <input id="gv-mobile-search" type="text" placeholder="🔎 Empfehlungen suchen …" oninput="gvRenderMobileCards()">
             <select id="gv-mobile-filter" onchange="gvRenderMobileCards()">
@@ -622,6 +624,10 @@ function gvRenderMobileCards(){
 function gvFilterData(search,filter){return gvData.filter(item=>{const contactStatus=item.contact_status||"Ausstehend";if(filter!=="all"&&contactStatus!==filter)return false;const haystack=[item.referrer_name,item.referrer_email,item.lead_name,item.lead_phone,item.lead_email,item.referral_code].join(" ").toLowerCase();return !search||haystack.includes(search)})}
 function gvContactBadgeClass(status){if(status==="Kontakt erlaubt")return"allowed";if(status==="Nicht kontaktieren")return"declined";return"pending"}
 
+function gvOpenQrCard(){
+  document.getElementById("gv-modal-content").innerHTML=`<h2 class="gv-modal-title">Gute Beratung teilt man.</h2><p class="gv-modal-sub">Zeig diesen Code deinem Kunden – er scannt ihn und empfiehlt dich direkt per WhatsApp.</p><img src="/assets/qr-karte-empfehlen.png?v=1" alt="QR-Code zur Empfehlungsseite" style="display:block;width:100%;max-width:520px;margin:12px auto;border-radius:14px"><a class="gv-detail-button" href="/assets/qr-karte-empfehlen.png" download="QR-Karte Empfehlen.png" style="display:block;text-align:center;margin-top:10px">⬇️ Karte herunterladen</a>`;
+  document.getElementById("gv-modal").style.display="block";document.getElementById("gv-modal").scrollTop=0;
+}
 function gvOpenExistingCustomer(){
   document.getElementById("gv-modal-content").innerHTML=`<h2 class="gv-modal-title">Bestandskunden anschreiben</h2><p class="gv-modal-sub">Vorname eingeben und die fertige WhatsApp-Nachricht öffnen.</p><div class="gv-existing-form"><input id="gv-existing-firstname" type="text" placeholder="Vorname des Kunden" autocomplete="off"><input id="gv-existing-lastname" type="text" placeholder="Nachname (für persönlichen Link)" autocomplete="off"><input id="gv-existing-email" type="email" placeholder="E-Mail des Kunden (für persönlichen Link)" autocomplete="off"><button class="gv-existing-send" type="button" style="background:#2a2a2a;color:#e5b94f;border:1px solid #e5b94f" onclick="gvCreatePersonalLink()">⭐ Persönlichen Link &amp; QR-Code erstellen</button><div id="gv-plink-box" style="display:none;margin:10px 0;padding:14px;border:1px solid #393939;border-radius:12px;background:#111;text-align:center"><div id="gv-plink-qr" style="background:#fff;display:inline-block;padding:10px;border-radius:10px"></div><input id="gv-plink-url" type="text" readonly style="margin-top:10px;width:100%"><button type="button" class="gv-detail-button" style="margin-top:8px" onclick="navigator.clipboard.writeText(document.getElementById('gv-plink-url').value).then(()=>this.textContent='✓ Kopiert')">📋 Link kopieren</button><p style="color:#888;font-size:12px;margin:8px 0 0">Kunde scannt den Code im Termin oder bekommt den Link per WhatsApp. Damit muss er seine Daten nie wieder eingeben.</p></div><button class="gv-existing-send" type="button" onclick="gvSendExistingCustomerWhatsApp()">💬 WhatsApp öffnen</button></div><div class="gv-existing-preview">Der Kunde erhält deine abgestimmte Nachricht mit dem direkten Link zum Empfehlungsprogramm. Auf unterstützten Geräten wird zusätzlich das 100-€-Prämienbild mitgeteilt.</div>`;
   document.getElementById("gv-modal").style.display="block";document.getElementById("gv-modal").scrollTop=0;

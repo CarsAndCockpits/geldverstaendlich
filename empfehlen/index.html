@@ -173,9 +173,9 @@
   $("gv-mode-open").addEventListener("click", () => setMode("open"));
 
   function textFor(m, stil, vorname, link, vorn){
-    if (m === "open") return `Kleiner Tipp 😊\nWer Fragen zu Rente, Vermögensaufbau oder Absicherung hat: Sascha ist Finanzcoach und erklärt das alles richtig verständlich.\n\nÜber diesen Link bekommst du einen kostenlosen Rentencheck – und in einem kurzen Video stellt er sich vor:\n👉 ${link}`;
-    if (stil === "kurz") return `Hey ${vorname} 😊\nich kann dir Sascha empfehlen – er ist Finanzcoach und erklärt Rente, Vorsorge & Co. richtig verständlich. Über meinen Link bekommst du einen kostenlosen Rentencheck:\n👉 ${link}\n\nLG ${vorn}`;
-    return `Hey ${vorname} 😊\n\nich hab da jemanden, den ich dir gerne mal empfehlen möchte.\n\nSascha ist Finanzcoach und hilft bei Themen wie Altersvorsorge, Vermögensaufbau und Absicherung.\n\nIch dachte mir, vielleicht ist das ja auch für dich interessant.\n\nÜber meinen Link bekommst du einen kostenlosen Rentencheck – dort siehst du auch ein kurzes Video, in dem er sich vorstellt. Schau einfach mal rein, wenn du magst.\n\n👉 ${link}\n\nLiebe Grüße\n${vorn}`;
+    if (m === "open") return `Kleiner Tipp 😊\nWer Fragen zu Rente, Vermögensaufbau oder Absicherung hat: Sascha ist Finanzcoach und erklärt das alles richtig verständlich.\n\nIn einem kurzen Video stellt er sich vor:\n👉 ${link}`;
+    if (stil === "kurz") return `Hey ${vorname} 😊\nich kann dir Sascha empfehlen – er ist Finanzcoach und erklärt Rente, Vorsorge & Co. richtig verständlich. Hier stellt er sich kurz im Video vor:\n👉 ${link}\n\nLG ${vorn}`;
+    return `Hey ${vorname} 😊\n\nich hab da jemanden, den ich dir gerne mal empfehlen möchte.\n\nSascha ist Finanzcoach und hilft bei Themen wie Altersvorsorge, Vermögensaufbau und Absicherung.\n\nIch dachte mir, vielleicht ist das ja auch für dich interessant.\n\nEr hat ein kurzes Video gemacht, in dem er sich vorstellt und erklärt, was er macht. Schau einfach mal rein, wenn du magst.\n\n👉 ${link}\n\nLiebe Grüße\n${vorn}`;
   }
 
   function erfolg(titel, text){

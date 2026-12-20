@@ -158,7 +158,7 @@
     }).join("") : '<p class="pt-empty">Noch keine Empfehlungen – leg gleich los! 🚀</p>';
   }
 
-  const shareText = () => "Kleiner Tipp 😊\nWer Fragen zu Rente, Vermögensaufbau oder Absicherung hat: Sascha ist Finanzcoach und erklärt das alles richtig verständlich.\n\nÜber diesen Link bekommst du einen kostenlosen Rentencheck – und in einem kurzen Video stellt er sich vor:\n👉 " + $("pt-share").value;
+  const shareText = () => "Kleiner Tipp 😊\nWer Fragen zu Rente, Vermögensaufbau oder Absicherung hat: Sascha ist Finanzcoach und erklärt das alles richtig verständlich.\n\nIn einem kurzen Video stellt er sich vor:\n👉 " + $("pt-share").value;
   $("pt-wa").addEventListener("click", () => {
     const t = encodeURIComponent(shareText());
     if (MOBILE) location.href = "whatsapp://send?text=" + t; else window.open("https://wa.me/?text=" + t, "_blank");

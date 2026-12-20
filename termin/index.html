@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kostenloses Kennenlerngespräch buchen – G€LDVERSTÄNDLICH</title>
-<meta name="description" content="Such dir einen passenden Termin für ein kostenloses, unverbindliches Kennenlerngespräch mit Sascha Stade aus. 20 Minuten per Google Meet.">
+<title>Termin buchen – G€LDVERSTÄNDLICH</title>
+<meta name="description" content="Kostenlose Termine mit Sascha Stade per Google Meet: Kennenlernen, Rentenlücke berechnen, Finanzanalyse, Vorsorge für Kinder, Versicherungs- und Riester-Check.">
 
 <link rel="canonical" href="https://geldverstaendlich.de/termin/">
-<meta property="og:title" content="Kostenloses Kennenlerngespräch buchen – G€LDVERSTÄNDLICH">
-<meta property="og:description" content="Such dir einen passenden Termin für ein kostenloses, unverbindliches Kennenlerngespräch mit Sascha Stade aus. 20 Minuten per Google Meet.">
+<meta property="og:title" content="Termin buchen – G€LDVERSTÄNDLICH">
+<meta property="og:description" content="Kostenlose Termine mit Sascha Stade per Google Meet: Kennenlernen, Rentenlücke berechnen, Finanzanalyse, Vorsorge für Kinder, Versicherungs- und Riester-Check.">
 <meta property="og:image" content="https://qhojuutuciocbtkcfeec.supabase.co/storage/v1/object/public/public-assets/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0c0c0c">
@@ -24,19 +24,20 @@
 <nav class="nav" aria-label="Hauptmenü"><a href="/">Start</a><a href="/rentencheck/">Rentencheck</a><a href="/empfehlen/">Empfehlen</a><a class="btn" href="/termin/">Termin buchen</a></nav>
 </div></header>
 <main id="inhalt">
-<section class="hero" style="padding:64px 0 36px">
+<section class="hero" style="padding:56px 0 24px">
   <div class="wrap narrow center">
     <span class="eyebrow">Termin buchen</span>
-    <h1 id="t-title" style="font-size:clamp(32px,5vw,50px)">Dein kostenloses Kennenlerngespräch</h1>
-    <p class="lead" id="t-lead" style="margin:0 auto">Such dir einfach einen Termin aus, der für dich passt. In einem kurzen, unverbindlichen Gespräch lernen wir uns kennen und schauen gemeinsam, welche Themen für dich wichtig sind.</p>
-    <div class="values" style="justify-content:center;margin-top:20px"><span id="t-dauer">20 Minuten</span><span>Kostenlos</span><span>Unverbindlich</span><span>Per Google Meet</span></div>
+    <h1 id="t-title" style="font-size:clamp(30px,5vw,48px)">Dein kostenloses Kennenlerngespräch</h1>
+    <p class="lead" id="t-lead" style="margin:0 auto">Such dir einfach einen Termin aus, der für dich passt.</p>
+    <div class="values" style="justify-content:center;margin-top:18px"><span id="t-dauer">20 Minuten</span><span>Kostenlos</span><span>Unverbindlich</span><span>Per Google Meet</span></div>
   </div>
 </section>
 
-<section style="padding:20px 0 84px">
+<section style="padding:8px 0 84px">
   <div class="wrap" style="max-width:1000px">
-    <div class="consent-embed" id="cal-box" style="min-height:420px">
-      <div class="ce-inner" style="min-height:420px">
+    <div class="type-grid" id="type-grid" role="radiogroup" aria-label="Terminart wählen"></div>
+    <div class="consent-embed" id="cal-box" style="min-height:380px;margin-top:22px">
+      <div class="ce-inner" style="min-height:380px">
         <div style="font-size:44px">📅</div>
         <h3 style="margin:0">Freie Termine anzeigen</h3>
         <p>Der Terminkalender wird von Cal.com bereitgestellt. Mit Klick auf den Button wird er geladen und dabei werden Daten an Cal.com (USA) übertragen. <a href="/datenschutz/#calcom">Mehr erfahren</a></p>
@@ -50,34 +51,65 @@
 <script>
 (function(){
   const p = new URLSearchParams(location.search);
-  const typ = p.get("typ");
-  // Zweite Terminart „Rentenlücke berechnen“ – sobald in Cal.com angelegt, hier den Link eintragen.
+  const U = "geldverstaendlich/";
+  // Terminarten in Cal.com (Slug = Teil hinter cal.com/geldverstaendlich/)
   const TYPES = {
-    kennenlernen: { link: GV.CAL_LINK },
-    rentenluecke: { link: GV.CAL_LINK, title: "Deine Rentenlücke genau berechnen", lead: "Wir schauen uns deine Renteninformation und bestehende Vorsorge gemeinsam an und rechnen deine tatsächliche Lücke nach. Halte deine Unterlagen gern bereit.", dauer: "Kostenlos & persönlich" }
+    kennenlernen:       { link: U+"kennenlernen",       icon: "👋", name: "Kennenlernen",          dauer: "20 Minuten", title: "Dein kostenloses Kennenlerngespräch", lead: "In einem kurzen, unverbindlichen Gespräch lernen wir uns kennen und schauen gemeinsam, welche Themen für dich wichtig sind." },
+    rentenluecke:       { link: U+"rentenluecke",       icon: "📊", name: "Rentenlücke berechnen", dauer: "45 Minuten", title: "Deine Rentenlücke genau berechnen", lead: "Wir rechnen deine tatsächliche Lücke gemeinsam mit deiner Renteninformation nach. Halte deine letzte Renteninformation gern bereit." },
+    finanzanalyse:      { link: U+"finanzanalyse",      icon: "🧭", name: "Finanzanalyse",         dauer: "60 Minuten", title: "Deine kostenlose Finanzanalyse", lead: "Der große Rundumblick: Einnahmen, Ausgaben, Verträge, Absicherung und deine Ziele. Danach weißt du, wo du stehst." },
+    kinder:             { link: U+"kinder",             icon: "🧒", name: "Vorsorge für Kinder",   dauer: "30 Minuten", title: "Vorsorge für Kinder & Enkel", lead: "Wie du sinnvoll für Kinder und Enkel vorsorgst – von der Frühstart-Rente bis zum Startkapital fürs Erwachsenenleben." },
+    versicherungscheck: { link: U+"versicherungscheck", icon: "🛡️", name: "Versicherungs-Check",   dauer: "30 Minuten", title: "Dein Versicherungs-Check", lead: "Wir gehen deine Versicherungen gemeinsam durch: Was ist doppelt, was fehlt, wo zahlst du zu viel?" },
+    riester:            { link: U+"riester",            icon: "📄", name: "Riester-Check",         dauer: "30 Minuten", title: "Dein Riester-Check", lead: "Was tun mit dem alten Riester-Vertrag? Wir schauen gemeinsam, ob Weiterführen, Ruhenlassen oder ein Wechsel sinnvoll ist." },
+    folgetermin:        { link: U+"folgetermin",        icon: "🔁", name: "Folgetermin",           dauer: "30 Minuten", title: "Dein Folgetermin", lead: "Wir schauen gemeinsam, ob deine Vorsorge noch zu deinem Leben passt.", hidden: true }
   };
-  const T = TYPES[typ] || TYPES.kennenlernen;
-  if (T.title) { document.getElementById("t-title").textContent = T.title; document.getElementById("t-lead").textContent = T.lead; document.getElementById("t-dauer").textContent = T.dauer; }
+  let typ = TYPES[p.get("typ")] ? p.get("typ") : "kennenlernen";
+  let loaded = false;
 
   let ref = p.get("ref") || "", rid = p.get("rid") || "";
   try { ref = ref || sessionStorage.getItem("gv_referral_code") || ""; rid = rid || sessionStorage.getItem("gv_referral_id") || ""; } catch(_) {}
-  const quelle = rid ? "empfehlung" : (typ === "rentenluecke" ? "rentencheck" : (GV.quelle ? GV.quelle() : "direkt"));
+  const quelle = rid ? "empfehlung" : (p.get("lead") ? "rentencheck" : (GV.quelle ? GV.quelle() : "direkt"));
 
-  document.getElementById("cal-load").addEventListener("click", () => {
+  const grid = document.getElementById("type-grid");
+  function renderTiles(){
+    grid.innerHTML = "";
+    Object.entries(TYPES).forEach(([k,t]) => {
+      if (t.hidden && k !== typ) return;
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "type-tile" + (k === typ ? " active" : "");
+      b.setAttribute("role","radio"); b.setAttribute("aria-checked", k === typ ? "true" : "false");
+      b.innerHTML = '<span class="tt-icon">'+t.icon+'</span><span class="tt-name">'+t.name+'</span><span class="tt-dauer">'+t.dauer+'</span>';
+      b.addEventListener("click", () => select(k));
+      grid.appendChild(b);
+    });
+  }
+  function select(k){
+    typ = k; const t = TYPES[k];
+    document.getElementById("t-title").textContent = t.title;
+    document.getElementById("t-lead").textContent = t.lead;
+    document.getElementById("t-dauer").textContent = t.dauer;
+    renderTiles();
+    if (loaded) showCal();
+    try { history.replaceState(null, "", "?" + new URLSearchParams({ ...Object.fromEntries(p), typ: k })); } catch(_) {}
+  }
+  function showCal(){
     const box = document.getElementById("cal-box");
     box.innerHTML = '<div id="cal-inline" style="width:100%;min-height:700px;overflow:auto"></div>';
     box.style.background = "transparent"; box.style.border = "0";
-    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-    Cal("init", "gv", { origin: "https://app.cal.com" });
-    const config = { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "dark", "metadata[quelle]": quelle };
+    if (!window.Cal) {
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", "gv", { origin: "https://app.cal.com" });
+      Cal.ns.gv("ui", { theme: "dark", cssVarsPerTheme: { dark: { "cal-brand": "#e5b94f" } }, hideEventTypeDetails: false, layout: "month_view" });
+    }
+    const config = { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "dark", "metadata[quelle]": quelle, "metadata[typ]": typ };
     if (ref) config["metadata[ref]"] = ref;
     if (rid) config["metadata[rid]"] = rid;
     if (p.get("name")) config.name = p.get("name");
     if (p.get("email")) config.email = p.get("email");
     if (p.get("lead")) config["metadata[lead]"] = p.get("lead");
-    Cal.ns.gv("inline", { elementOrSelector: "#cal-inline", config, calLink: T.link });
-    Cal.ns.gv("ui", { theme: "dark", cssVarsPerTheme: { dark: { "cal-brand": "#e5b94f" } }, hideEventTypeDetails: false, layout: "month_view" });
-  });
+    Cal.ns.gv("inline", { elementOrSelector: "#cal-inline", config, calLink: TYPES[typ].link });
+  }
+  document.getElementById("cal-load").addEventListener("click", () => { loaded = true; showCal(); });
+  select(typ);
 })();
 </script>
 </main>

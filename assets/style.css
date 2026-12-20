@@ -195,3 +195,13 @@ section{padding:84px 0}
 .faq[open] summary::after{content:"–"}
 .faq p{margin:0 0 14px}
 @media(max-width:640px){.faq{padding:0 13px}.faq summary{padding:12px 24px 12px 0;font-size:15px}}
+
+/* Terminarten */
+.type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.type-tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:#161616;border:1px solid #2a2a2a;border-radius:12px;padding:14px 15px;color:inherit;font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.type-tile:hover{border-color:#5a4a20}
+.type-tile.active{border-color:#e5b94f;background:#1d1a12;box-shadow:0 0 0 1px #e5b94f inset}
+.tt-icon{font-size:22px;line-height:1.2}.tt-name{font-weight:700}.tt-dauer{font-size:13px;color:#b9b4a8}
+@media(max-width:640px){.type-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.type-tile{padding:11px 12px}.tt-icon{font-size:19px}.tt-name{font-size:14px}}
+
+.card-link{display:inline-block;margin-top:8px;color:#e5b94f;font-weight:600;font-size:14px;text-decoration:none}.card-link:hover{text-decoration:underline}

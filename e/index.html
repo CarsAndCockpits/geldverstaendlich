@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine persönliche Empfehlung für dich – G€LDVERSTÄNDLICH</title>
+<meta name="description" content="Jemand aus deinem Umfeld hat an dich gedacht. Lerne Sascha Stade in einem kurzen Video kennen – ganz unverbindlich.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Eine persönliche Empfehlung für dich – G€LDVERSTÄNDLICH">
+<meta property="og:description" content="Jemand aus deinem Umfeld hat an dich gedacht. Lerne Sascha Stade in einem kurzen Video kennen – ganz unverbindlich.">
+<meta property="og:image" content="https://geldverstaendlich.de/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=3">
+<script src="/assets/site.js?v=3"></script>
+</head>
+<body>
+<main id="inhalt"><section class="hero"><div class="wrap narrow center">
+<p class="lead" style="margin:0 auto" id="gv-e-msg">Einen Moment bitte …</p>
+</div></section></main>
+<script>
+(async () => {
+  // Kurzlink: /e/?name  oder  /e/?name.abc123
+  const raw = decodeURIComponent((location.search || "").replace(/^\?/, "").split("&")[0] || "").toLowerCase().trim();
+  const m = raw.match(/^([a-z0-9]{1,24})(?:\.([a-z0-9]{6}))?$/);
+  const fail = () => { document.getElementById("gv-e-msg").innerHTML = 'Dieser Link ist leider ungültig. <a href="/">Zur Startseite</a>'; };
+  if (!m) return fail();
+  try {
+    const r = await fetch(GV.fn("referrer-link"), { method: "POST", headers: GV.headers(), body: JSON.stringify({ action: "resolve", slug: m[1], sid: m[2] || "" }) });
+    const d = await r.json();
+    if (!r.ok || !/^GV-[A-Z0-9]{6}$/.test(d.referral_code || "")) return fail();
+    let url = "/hallo/?ref=" + encodeURIComponent(d.referral_code);
+    if (d.referral_id) url += "&rid=" + encodeURIComponent(d.referral_id);
+    location.replace(url);
+  } catch (_) { fail(); }
+})();
+</script>
+</body>
+</html>

@@ -42,7 +42,8 @@
 
       <div id="gv-me" class="card" hidden style="margin:0 0 18px;padding:14px 16px;text-align:left">
         <strong>Hallo <span id="gv-me-name" class="gold"></span> 👋</strong><br>
-        <span class="small muted">Du nutzt deinen persönlichen Link – deine Daten sind schon hinterlegt. <a href="#" id="gv-me-reset">Nicht du?</a></span>
+        <span class="small muted">Du nutzt deinen persönlichen Link – deine Daten sind schon hinterlegt. <a href="#" id="gv-me-reset">Nicht du?</a></span><br>
+        <a href="/empfehlen/portal/" class="small" style="display:inline-block;margin-top:6px">📊 Meine Empfehlungen ansehen ›</a>
       </div>
 
       <div class="gv-mode" role="tablist" aria-label="Art der Empfehlung">
@@ -89,8 +90,9 @@
         </div>
         <button id="gv-copy-text" class="btn btn-ghost btn-block" type="button" hidden style="margin-top:12px">📋 Text kopieren (z. B. für deinen Status)</button>
         <div id="gv-mylink" class="card" hidden style="margin-top:18px;text-align:left">
-          <strong>⭐ Dein persönlicher Empfehlungslink</strong>
-          <p class="small muted" style="margin:6px 0 10px">Du bekommst ihn auch per E-Mail. Beim nächsten Mal musst du darüber nur noch den Vornamen eintippen. Er ist nur für dich – bitte nicht weitergeben.</p>
+          <strong>⭐ Dein persönliches Empfehlungsportal</strong>
+          <p class="small muted" style="margin:6px 0 10px">Hier siehst du, wer sich schon gemeldet hat, und kannst beim nächsten Mal mit einem Tipp empfehlen. Du bekommst den Link auch per E-Mail. Er ist nur für dich – bitte nicht weitergeben.</p>
+          <a class="btn btn-block" href="/empfehlen/portal/" style="margin-bottom:10px">📊 Zu meinem Portal</a>
           <input id="gv-mylink-input" class="input" type="text" readonly>
           <button id="gv-mylink-copy" class="btn btn-ghost btn-block" type="button" style="margin-top:10px">📋 Link kopieren</button>
         </div>
@@ -140,7 +142,7 @@
   // Persönlicher Link: ?k=TOKEN merken und Adresse säubern
   const q = new URLSearchParams(location.search).get("k");
   if (q && TOKEN_RE.test(q)) { ls.set("gv_pt", q); history.replaceState({}, document.title, location.pathname + location.hash); }
-  const myLink = t => location.origin + "/empfehlen/?k=" + t;
+  const myLink = t => location.origin + "/empfehlen/portal/?k=" + t;
 
   function showMe(first){
     $("gv-me-name").textContent = first || "";
@@ -228,9 +230,11 @@
       if (!r.ok || !data.referral_code || (mode === "person" && !data.referral_id)) throw new Error(data.error || "Fehler");
       if (data.personal_token && TOKEN_RE.test(data.personal_token)) { ls.set("gv_pt", data.personal_token); token = data.personal_token; }
 
+      const SLUG_OK = typeof data.slug === "string" && /^[a-z0-9]{1,24}$/.test(data.slug);
       const link = mode === "open"
-        ? location.origin + "/hallo/?ref=" + encodeURIComponent(data.referral_code)
-        : location.origin + "/hallo/?ref=" + encodeURIComponent(data.referral_code) + "&rid=" + encodeURIComponent(data.referral_id);
+        ? (SLUG_OK ? location.origin + "/e/?" + data.slug : location.origin + "/hallo/?ref=" + encodeURIComponent(data.referral_code))
+        : (SLUG_OK && /^[a-z0-9]{6}$/.test(data.short_id || "") ? location.origin + "/e/?" + data.slug + "." + data.short_id
+           : location.origin + "/hallo/?ref=" + encodeURIComponent(data.referral_code) + "&rid=" + encodeURIComponent(data.referral_id));
       const vorn = (name || $("gv-me-name").textContent || "").split(/\s+/)[0];
       const text = textFor(mode, stil, vorname, link, vorn);
       const wa = waLink(text);

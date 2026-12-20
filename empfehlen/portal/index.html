@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Empfehlungsportal – G€LDVERSTÄNDLICH</title>
+<meta name="description" content="Dein persönliches Empfehlungsportal: Stand deiner Empfehlungen, dein Link zum Teilen und dein QR-Code.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=3">
+<script src="/assets/site.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+.pt-wrap{max-width:640px;margin:0 auto;padding:34px 18px 60px}
+.pt-hello{font-size:clamp(26px,5vw,34px);margin:0 0 4px}
+.pt-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.pt-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center}
+.pt-stat strong{display:block;font-size:30px;line-height:1.1;color:var(--gold)}
+.pt-stat span{font-size:12px;color:var(--muted)}
+.pt-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.pt-card h2{font-size:18px;margin:0 0 6px}
+.pt-link{display:flex;gap:8px;margin-top:10px}
+.pt-link input{flex:1;min-width:0;margin:0}
+.pt-link button{flex:0 0 auto;padding:12px 14px}
+.pt-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pt-actions .btn{padding:13px 10px;font-size:15px}
+.pt-qr{display:none;text-align:center;margin-top:14px;background:#fff;border-radius:14px;padding:14px}
+.pt-qr.show{display:block}
+.pt-qr svg{width:100%;max-width:240px;height:auto}
+.pt-qr p{color:#111;margin:8px 0 0;font-weight:700}
+.pt-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.pt-item:first-child{border-top:0}
+.pt-item strong{display:block;font-size:16px}
+.pt-item small{color:var(--muted);font-size:12px}
+.pt-badge{flex:0 0 auto;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.pt-badge.ok{background:rgba(58,199,121,.12);color:#74d99d;border:1px solid rgba(58,199,121,.35)}
+.pt-badge.wait{background:#1b1b1b;color:#aaa;border:1px solid #333}
+.pt-empty{color:var(--muted);font-size:15px;margin:6px 0 0}
+.pt-foot{text-align:center;margin-top:22px}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">G<b>€</b>LDVERSTÄNDLICH</a>
+<button class="nav-toggle" aria-label="Menü" aria-expanded="false">☰</button>
+<nav class="nav" aria-label="Hauptmenü"><a href="/">Start</a><a href="/rentencheck/">Rentencheck</a><a href="/empfehlen/" aria-current="page">Empfehlen</a><a class="btn" href="/termin/">Termin buchen</a></nav>
+</div></header>
+<main id="inhalt"><div class="pt-wrap">
+
+  <p id="pt-loading" class="muted">Einen Moment bitte …</p>
+
+  <!-- Anmeldung -->
+  <section id="pt-login" hidden>
+    <span class="eyebrow">Empfehlungsportal</span>
+    <h1 class="pt-hello">Deine Empfehlungen <span class="gold">auf einen Blick.</span></h1>
+    <p class="muted">Gib die E-Mail-Adresse ein, mit der du schon einmal empfohlen hast. Du bekommst einen Link, mit dem du direkt drin bist – ganz ohne Passwort.</p>
+    <form id="pt-login-form" class="pt-card" novalidate>
+      <div class="field"><label for="pt-email">Deine E-Mail-Adresse</label>
+        <input id="pt-email" class="input" type="email" autocomplete="email" required placeholder="name@beispiel.de"></div>
+      <button class="btn btn-block" type="submit" id="pt-login-btn">🔑 Zugangslink senden</button>
+      <div id="pt-login-msg" class="msg"></div>
+    </form>
+    <p class="small muted">Noch nie empfohlen? <a href="/empfehlen/">Hier kannst du starten.</a></p>
+  </section>
+
+  <!-- Portal -->
+  <section id="pt-portal" hidden>
+    <h1 class="pt-hello">Hallo <span class="gold" id="pt-name"></span> 👋</h1>
+    <p class="muted" style="margin:0">Danke, dass du mich weiterempfiehlst!</p>
+
+    <div class="pt-stats">
+      <div class="pt-stat"><strong id="pt-s-total">0</strong><span>Empfehlungen</span></div>
+      <div class="pt-stat"><strong id="pt-s-resp">0</strong><span>haben sich gemeldet</span></div>
+      <div class="pt-stat"><strong id="pt-s-rew">0</strong><span>Prämien</span></div>
+    </div>
+    <p id="pt-rew-note" class="small muted" hidden style="margin:-10px 0 18px"></p>
+
+    <a class="btn btn-block" href="/empfehlen/" style="margin-bottom:14px">👤 Jemand Bestimmtes empfehlen</a>
+
+    <div class="pt-card">
+      <h2>📣 Dein Link zum Teilen</h2>
+      <p class="small muted" style="margin:0">Für WhatsApp-Gruppen, deinen Status oder Social Media. Wer sich darüber meldet, wird dir zugeordnet.</p>
+      <div class="pt-link"><input id="pt-share" class="input" type="text" readonly><button class="btn btn-ghost" type="button" id="pt-copy">📋</button></div>
+      <div class="pt-actions">
+        <button class="btn btn-wa" type="button" id="pt-wa">💬 WhatsApp</button>
+        <button class="btn btn-ghost" type="button" id="pt-qr-btn">📱 QR-Code</button>
+      </div>
+      <div class="pt-qr" id="pt-qr"><div id="pt-qr-svg"></div><p>Gute Beratung teilt man.</p></div>
+    </div>
+
+    <div class="pt-card">
+      <h2>📋 Deine Empfehlungen</h2>
+      <div id="pt-list"></div>
+      <p class="small muted" style="margin:12px 0 0">Aus Datenschutzgründen siehst du nur, ob sich jemand gemeldet hat. Wie es danach weitergeht, bleibt vertraulich. Die Prämie (100-€-Gutschein) gibt es bei einem erfolgreichen Abschluss nach Ablauf der Widerrufsfrist.</p>
+    </div>
+
+    <div class="pt-foot"><a href="#" id="pt-logout" class="small muted">Auf diesem Gerät abmelden</a></div>
+  </section>
+
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<span>© <span data-year></span> G€LDVERSTÄNDLICH · Sascha Stade</span>
+<nav aria-label="Rechtliches"><a href="/termin/">Termin</a><a href="/teilnahmebedingungen/">Teilnahmebedingungen</a><a href="/datenschutz/">Datenschutz</a><a href="/impressum/">Impressum</a></nav>
+</div></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const TOKEN_RE = /^pt_[0-9a-f]{32}$/;
+  const ls = { get:k=>{try{return localStorage.getItem(k)}catch(_){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}, del:k=>{try{localStorage.removeItem(k)}catch(_){}} };
+  const MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  const call = async body => {
+    const r = await fetch(GV.fn("referrer-link"), { method:"POST", headers: GV.headers(), body: JSON.stringify(body) });
+    return { r, d: await r.json().catch(() => ({})) };
+  };
+
+  // Token aus dem Link übernehmen und Adresse säubern
+  const q = new URLSearchParams(location.search).get("k");
+  if (q && TOKEN_RE.test(q)) { ls.set("gv_pt", q); history.replaceState({}, document.title, location.pathname); }
+
+  const showLogin = () => { $("pt-loading").hidden = true; $("pt-portal").hidden = true; $("pt-login").hidden = false; };
+
+  async function load(){
+    const t = ls.get("gv_pt");
+    if (!t || !TOKEN_RE.test(t)) return showLogin();
+    try {
+      const { r, d } = await call({ action: "portal", token: t });
+      if (r.status === 404 || r.status === 400) { ls.del("gv_pt"); return showLogin(); }
+      if (!r.ok) throw new Error(d.error || "Fehler");
+      render(d);
+    } catch (_) { $("pt-loading").textContent = "Das Portal konnte gerade nicht geladen werden. Bitte versuche es später noch einmal."; }
+  }
+
+  function render(d){
+    $("pt-loading").hidden = true; $("pt-login").hidden = true; $("pt-portal").hidden = false;
+    $("pt-name").textContent = d.first_name || "";
+    const s = d.stats || {};
+    $("pt-s-total").textContent = s.total || 0;
+    $("pt-s-resp").textContent = s.responded || 0;
+    $("pt-s-rew").textContent = (s.rewards_open || 0) + (s.rewards_paid || 0);
+    if ((s.rewards_open || 0) + (s.rewards_paid || 0) > 0) {
+      const parts = [];
+      if (s.rewards_paid) parts.push(s.rewards_paid + " ausgezahlt");
+      if (s.rewards_open) parts.push(s.rewards_open + " unterwegs");
+      $("pt-rew-note").textContent = "🎁 Prämien: " + parts.join(", ");
+      $("pt-rew-note").hidden = false;
+    }
+    $("pt-share").value = d.share_link || "";
+
+    const list = d.referrals || [];
+    $("pt-list").innerHTML = list.length ? list.map(x => {
+      const date = x.date ? new Date(x.date).toLocaleDateString("de-DE") : "";
+      const badge = x.status === "gemeldet" ? '<span class="pt-badge ok">✓ Hat sich gemeldet</span>' : '<span class="pt-badge wait">Noch keine Rückmeldung</span>';
+      return '<div class="pt-item"><div><strong>' + (x.open ? "📣 " : "👤 ") + esc(x.label) + '</strong><small>' + esc(date) + '</small></div>' + badge + '</div>';
+    }).join("") : '<p class="pt-empty">Noch keine Empfehlungen – leg gleich los! 🚀</p>';
+  }
+
+  const shareText = () => "Kleiner Tipp 😊\nWer Fragen zu Rente, Vermögensaufbau oder Absicherung hat: Sascha ist Finanzcoach und erklärt das alles richtig verständlich.\n\nIn einem kurzen Video stellt er sich vor:\n👉 " + $("pt-share").value;
+  $("pt-wa").addEventListener("click", () => {
+    const t = encodeURIComponent(shareText());
+    if (MOBILE) location.href = "whatsapp://send?text=" + t; else window.open("https://wa.me/?text=" + t, "_blank");
+  });
+  $("pt-copy").addEventListener("click", async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText($("pt-share").value); b.textContent = "✓"; } catch (_) { $("pt-share").select(); }
+    setTimeout(() => b.textContent = "📋", 1800);
+  });
+  $("pt-qr-btn").addEventListener("click", () => {
+    const box = $("pt-qr");
+    if (!box.classList.contains("show") && window.qrcode && $("pt-share").value) {
+      const qr = qrcode(0, "M"); qr.addData($("pt-share").value); qr.make();
+      $("pt-qr-svg").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+    }
+    box.classList.toggle("show");
+    $("pt-qr-btn").textContent = box.classList.contains("show") ? "✕ QR schließen" : "📱 QR-Code";
+  });
+  $("pt-logout").addEventListener("click", e => { e.preventDefault(); ls.del("gv_pt"); showLogin(); });
+
+  $("pt-login-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = $("pt-email").value.trim(), msg = $("pt-login-msg"), btn = $("pt-login-btn");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = "msg err"; msg.textContent = "⚠️ Bitte gib eine gültige E-Mail-Adresse ein."; return; }
+    btn.disabled = true; msg.className = "msg"; msg.textContent = "Einen Moment bitte …";
+    try {
+      const { r, d } = await call({ action: "login", email });
+      if (!r.ok) throw new Error(d.error || "Fehler");
+      msg.className = "msg ok";
+      msg.textContent = "✓ Falls diese Adresse bei mir hinterlegt ist, ist der Zugangslink jetzt unterwegs. Schau in dein Postfach (ggf. auch in den Spam-Ordner).";
+    } catch (_) {
+      msg.className = "msg err"; msg.textContent = "❌ Das hat leider nicht funktioniert. Bitte versuche es noch einmal."; btn.disabled = false;
+    }
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

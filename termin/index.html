@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0c0c0c">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <script src="/assets/site.js?v=4"></script>
 </head>
 <body>
@@ -36,6 +36,10 @@
 <section style="padding:8px 0 84px">
   <div class="wrap" style="max-width:1000px">
     <div class="type-grid" id="type-grid" role="radiogroup" aria-label="Terminart wählen"></div>
+    <div class="wa-direct">
+      <span>Lieber schnell und unkompliziert?</span>
+      <a class="btn btn-wa" id="wa-direct" href="https://wa.me/4915567268769" target="_blank" rel="noopener">💬 Jetzt direkt per WhatsApp schreiben</a>
+    </div>
     <div class="consent-embed" id="cal-box" style="min-height:380px;margin-top:22px">
       <div class="ce-inner" style="min-height:380px">
         <div style="font-size:44px">📅</div>
@@ -44,7 +48,7 @@
         <button class="btn" id="cal-load" type="button">Kalender laden</button>
       </div>
     </div>
-    <p class="center muted small" style="margin-top:18px">Lieber per WhatsApp? <a href="https://wa.me/4915567268769?text=Hi%20Sascha%2C%20ich%20w%C3%BCrde%20gerne%20einen%20Termin%20vereinbaren." target="_blank" rel="noopener">Schreib mir einfach</a>.</p>
+
   </div>
 </section>
 
@@ -87,6 +91,8 @@
     document.getElementById("t-title").textContent = t.title;
     document.getElementById("t-lead").textContent = t.lead;
     document.getElementById("t-dauer").textContent = t.dauer;
+    const msg = "Hi Sascha, ich interessiere mich für " + (k === "kennenlernen" ? "ein Kennenlerngespräch" : "einen Termin: " + t.name) + ". Wann passt es dir?";
+    document.getElementById("wa-direct").href = "https://wa.me/" + (GV.WHATSAPP || "4915567268769") + "?text=" + encodeURIComponent(msg);
     renderTiles();
     if (loaded) showCal();
     try { history.replaceState(null, "", "?" + new URLSearchParams({ ...Object.fromEntries(p), typ: k })); } catch(_) {}

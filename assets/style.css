@@ -205,3 +205,7 @@ section{padding:84px 0}
 @media(max-width:640px){.type-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.type-tile{padding:11px 12px}.tt-icon{font-size:19px}.tt-name{font-size:14px}}
 
 .card-link{display:inline-block;margin-top:8px;color:#e5b94f;font-weight:600;font-size:14px;text-decoration:none}.card-link:hover{text-decoration:underline}
+
+.wa-direct{display:flex;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap;margin-top:16px;padding:14px 16px;background:#161616;border:1px solid #2a2a2a;border-radius:12px;text-align:center}
+.wa-direct span{color:#b9b4a8}
+@media(max-width:640px){.wa-direct{flex-direction:column;gap:10px}.wa-direct .btn{width:100%}}

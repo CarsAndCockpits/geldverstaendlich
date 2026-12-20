@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#0c0c0c">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v=3">
+<style>.gv-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}.gv-mode-btn{border:1px solid #4a4a4a;background:transparent;color:inherit;border-radius:12px;padding:12px 8px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}.gv-mode-btn.active{border-color:var(--gold);background:rgba(229,185,79,.12);color:var(--gold)}</style>
 <script src="/assets/site.js?v=3"></script>
 </head>
 <body>
@@ -39,15 +40,34 @@
       <h2 style="font-size:30px">Du hast schon jemanden im Kopf? 👀</h2>
       <p class="muted">Dann dauert deine Empfehlung weniger als eine Minute.</p>
 
+      <div id="gv-me" class="card" hidden style="margin:0 0 18px;padding:14px 16px;text-align:left">
+        <strong>Hallo <span id="gv-me-name" class="gold"></span> 👋</strong><br>
+        <span class="small muted">Du nutzt deinen persönlichen Link – deine Daten sind schon hinterlegt. <a href="#" id="gv-me-reset">Nicht du?</a></span>
+      </div>
+
+      <div class="gv-mode" role="tablist" aria-label="Art der Empfehlung">
+        <button type="button" id="gv-mode-person" class="gv-mode-btn active" aria-pressed="true">👤 Bestimmte Person</button>
+        <button type="button" id="gv-mode-open" class="gv-mode-btn" aria-pressed="false">📣 Allgemein teilen</button>
+      </div>
+      <p id="gv-open-hint" class="small muted" hidden style="text-align:left">Du weißt noch nicht, wen? Teile einen Link in einem Chat, einer Gruppe oder in deinem WhatsApp-Status. Wer sich darüber meldet, wird dir als Empfehlung zugeordnet.</p>
+
       <form id="gv-formular" novalidate>
+        <div id="gv-person-fields">
         <div class="field"><label for="gv-vorname">An wen möchtest du mich weiterempfehlen?</label>
           <input id="gv-vorname" class="input" type="text" autocomplete="off" placeholder="Vorname der empfohlenen Person" maxlength="50" required></div>
         <div class="field"><input id="gv-telefon" class="input" type="tel" autocomplete="off" placeholder="Telefonnummer (freiwillig)"></div>
         <p class="small muted" style="text-align:left">🔒 <strong class="gold">Deine Empfehlung bleibt vertraulich.</strong> Die Telefonnummer ist freiwillig und wird nur für diese Empfehlung gespeichert. Ich melde mich erst, wenn die Person ausdrücklich zugestimmt hat. Lehnt sie ab oder antwortet sie nicht innerhalb von 30 Tagen, werden ihre Daten gelöscht.</p>
+        <div class="field" style="text-align:left"><label>Wie soll deine Nachricht klingen?</label>
+          <label class="check" style="margin:6px 0"><input type="radio" name="gv-stil" value="kurz" checked><span><strong>Kurz &amp; locker</strong> – zwei Sätze und der Link</span></label>
+          <label class="check" style="margin:6px 0"><input type="radio" name="gv-stil" value="lang"><span><strong>Ausführlich</strong> – mit etwas mehr Erklärung</span></label>
+        </div>
+        </div>
 
+        <div id="gv-referrer-fields">
         <div class="field" style="margin-top:22px"><label for="gv-empfehler-name">Deine Angaben</label>
           <input id="gv-empfehler-name" class="input" type="text" autocomplete="name" placeholder="Dein Vor- und Nachname" maxlength="100" required></div>
         <div class="field"><input id="gv-email" class="input" type="email" autocomplete="email" placeholder="Deine E-Mail-Adresse" required></div>
+        </div>
         <div class="hp" aria-hidden="true"><label>Website<input id="gv-website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <label class="check"><input id="gv-terms" type="checkbox" required><span>Ich habe die <a href="/teilnahmebedingungen/" target="_blank">Teilnahmebedingungen</a> und die <a href="/datenschutz/" target="_blank">Datenschutzhinweise</a> gelesen und bin einverstanden.</span></label>
 
@@ -66,6 +86,13 @@
           <p class="small" style="color:#74d99d;font-weight:700">✓ WhatsApp wurde geöffnet.</p>
           <p style="font-weight:700">Noch jemanden im Kopf? 👀</p>
           <button id="gv-weitere-button" class="btn btn-ghost btn-block" type="button">＋ Weitere Person empfehlen</button>
+        </div>
+        <button id="gv-copy-text" class="btn btn-ghost btn-block" type="button" hidden style="margin-top:12px">📋 Text kopieren (z. B. für deinen Status)</button>
+        <div id="gv-mylink" class="card" hidden style="margin-top:18px;text-align:left">
+          <strong>⭐ Dein persönlicher Empfehlungslink</strong>
+          <p class="small muted" style="margin:6px 0 10px">Speichere ihn dir als Lesezeichen: Beim nächsten Mal musst du nur noch den Vornamen eintippen. Er ist nur für dich – bitte nicht weitergeben.</p>
+          <input id="gv-mylink-input" class="input" type="text" readonly>
+          <button id="gv-mylink-copy" class="btn btn-ghost btn-block" type="button" style="margin-top:10px">📋 Link kopieren</button>
         </div>
       </div>
 
@@ -100,61 +127,122 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const S = { name:"gv_referrer_name", email:"gv_referrer_email", wa:"gv_whatsapp_url", lead:"gv_last_lead_name", created:"gv_referral_created", opened:"gv_whatsapp_opened" };
+  const S = { name:"gv_referrer_name", email:"gv_referrer_email", wa:"gv_whatsapp_url", txt:"gv_share_text", lead:"gv_last_lead_name", created:"gv_referral_created", opened:"gv_whatsapp_opened", mode:"gv_mode" };
   const ss = { get:k=>{try{return sessionStorage.getItem(k)}catch(_){return null}}, set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(_){}}, del:k=>{try{sessionStorage.removeItem(k)}catch(_){}} };
+  const ls = { get:k=>{try{return localStorage.getItem(k)}catch(_){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}, del:k=>{try{localStorage.removeItem(k)}catch(_){}} };
+  const TOKEN_RE = /^pt_[0-9a-f]{32}$/;
+  let token = "", mode = "person";
 
-  function erfolg(vorname){
+  // Persönlicher Link: ?k=TOKEN merken und Adresse säubern
+  const q = new URLSearchParams(location.search).get("k");
+  if (q && TOKEN_RE.test(q)) { ls.set("gv_pt", q); history.replaceState({}, document.title, location.pathname + location.hash); }
+  const myLink = t => location.origin + "/empfehlen/?k=" + t;
+
+  function showMe(first){
+    $("gv-me-name").textContent = first || "";
+    $("gv-me").hidden = false; $("gv-referrer-fields").hidden = true;
+  }
+  async function loadToken(){
+    const t = ls.get("gv_pt"); if (!t || !TOKEN_RE.test(t)) return;
+    try {
+      const r = await fetch(GV.fn("referrer-link"), { method:"POST", headers: GV.headers(), body: JSON.stringify({ action:"profile", token:t }) });
+      const d = await r.json();
+      if (r.ok && d.first_name !== undefined) { token = t; showMe(d.first_name); }
+      else if (r.status === 404 || r.status === 400) ls.del("gv_pt");
+    } catch(_) {}
+  }
+  $("gv-me-reset").addEventListener("click", e => {
+    e.preventDefault(); ls.del("gv_pt"); token = "";
+    $("gv-me").hidden = true; $("gv-referrer-fields").hidden = false; $("gv-empfehler-name").focus();
+  });
+
+  function setMode(m){
+    mode = m; ss.set(S.mode, m);
+    $("gv-mode-person").classList.toggle("active", m === "person"); $("gv-mode-person").setAttribute("aria-pressed", m === "person");
+    $("gv-mode-open").classList.toggle("active", m === "open"); $("gv-mode-open").setAttribute("aria-pressed", m === "open");
+    $("gv-person-fields").hidden = m !== "person"; $("gv-open-hint").hidden = m !== "open";
+    $("gv-button").textContent = m === "open" ? "📣 Link zum Teilen öffnen" : "📲 Jetzt per WhatsApp weiterempfehlen";
+  }
+  $("gv-mode-person").addEventListener("click", () => setMode("person"));
+  $("gv-mode-open").addEventListener("click", () => setMode("open"));
+
+  function textFor(m, stil, vorname, link, vorn){
+    if (m === "open") return `Kleiner Tipp 😊\nWer Fragen zu Rente, Vermögensaufbau oder Absicherung hat: Sascha ist Finanzcoach und erklärt das alles richtig verständlich.\n\nIn einem kurzen Video stellt er sich vor:\n👉 ${link}`;
+    if (stil === "kurz") return `Hey ${vorname} 😊\nich kann dir Sascha empfehlen – er ist Finanzcoach und erklärt Rente, Vorsorge & Co. richtig verständlich. Hier stellt er sich kurz im Video vor:\n👉 ${link}\n\nLG ${vorn}`;
+    return `Hey ${vorname} 😊\n\nich hab da jemanden, den ich dir gerne mal empfehlen möchte.\n\nSascha ist Finanzcoach und hilft bei Themen wie Altersvorsorge, Vermögensaufbau und Absicherung.\n\nIch dachte mir, vielleicht ist das ja auch für dich interessant.\n\nEr hat ein kurzes Video gemacht, in dem er sich vorstellt und erklärt, was er macht. Schau einfach mal rein, wenn du magst.\n\n👉 ${link}\n\nLiebe Grüße\n${vorn}`;
+  }
+
+  function erfolg(titel, text){
     $("gv-formular").hidden = true; $("gv-erfolg-box").hidden = false;
-    $("gv-erfolg-titel").textContent = "Empfehlung für " + vorname + " erstellt!";
-    $("gv-erfolg-text").textContent = "Öffne jetzt WhatsApp und sende " + vorname + " die vorbereitete persönliche Nachricht.";
+    $("gv-erfolg-titel").textContent = titel; $("gv-erfolg-text").textContent = text;
   }
   function freischalten(){
     $("gv-nach-whatsapp").hidden = false;
     const lead = ss.get(S.lead);
     if (lead) $("gv-whatsapp-button").textContent = "📲 WhatsApp-Nachricht für " + lead + " erneut öffnen";
+    else $("gv-whatsapp-button").textContent = "📲 WhatsApp erneut öffnen";
+    $("gv-copy-text").hidden = !ss.get(S.txt);
+    const t = ls.get("gv_pt");
+    if (t && TOKEN_RE.test(t)) { $("gv-mylink").hidden = false; $("gv-mylink-input").value = myLink(t); }
   }
   function restore(){
     if (ss.get(S.name)) $("gv-empfehler-name").value = ss.get(S.name);
     if (ss.get(S.email)) $("gv-email").value = ss.get(S.email);
-    if (ss.get(S.created) === "1") { erfolg(ss.get(S.lead) || "deinen Kontakt"); if (ss.get(S.opened) === "1") freischalten(); }
+    setMode(ss.get(S.mode) === "open" ? "open" : "person");
+    if (ss.get(S.created) === "1") {
+      const lead = ss.get(S.lead);
+      erfolg(lead ? "Empfehlung für " + lead + " erstellt!" : "Dein Link zum Teilen ist fertig!", "WhatsApp wurde mit deiner Nachricht geöffnet.");
+      if (ss.get(S.opened) === "1") freischalten();
+    }
   }
 
   $("gv-formular").addEventListener("submit", async e => {
     e.preventDefault();
     const vorname = $("gv-vorname").value.trim(), telefon = $("gv-telefon").value.trim();
     const name = $("gv-empfehler-name").value.trim(), email = $("gv-email").value.trim();
+    const stil = (document.querySelector('input[name="gv-stil"]:checked') || {}).value || "kurz";
     const msg = $("gv-meldung"), btn = $("gv-button");
     msg.className = "msg err";
-    if (!vorname) return msg.textContent = "⚠️ Bitte gib den Vornamen der empfohlenen Person ein.";
-    if (telefon && telefon.replace(/\D/g,"").length < 7) return msg.textContent = "⚠️ Bitte gib eine gültige Telefonnummer ein.";
-    if (!name) return msg.textContent = "⚠️ Bitte gib deinen Vor- und Nachnamen ein.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return msg.textContent = "⚠️ Bitte gib deine gültige E-Mail-Adresse ein.";
+    if (mode === "person") {
+      if (!vorname) return msg.textContent = "⚠️ Bitte gib den Vornamen der empfohlenen Person ein.";
+      if (telefon && telefon.replace(/\D/g,"").length < 7) return msg.textContent = "⚠️ Bitte gib eine gültige Telefonnummer ein.";
+    }
+    if (!token) {
+      if (!name) return msg.textContent = "⚠️ Bitte gib deinen Vor- und Nachnamen ein.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return msg.textContent = "⚠️ Bitte gib deine gültige E-Mail-Adresse ein.";
+    }
     if (!$("gv-terms").checked) return msg.textContent = "⚠️ Bitte bestätige die Teilnahmebedingungen.";
 
-    // Fenster im Klick öffnen, damit der Pop-up-Blocker nicht greift
     const tab = window.open("about:blank", "_blank");
-    btn.disabled = true; btn.textContent = "Empfehlung wird erstellt …"; msg.className = "msg"; msg.textContent = "Einen Moment bitte …";
+    btn.disabled = true; btn.textContent = "Einen Moment bitte …"; msg.className = "msg"; msg.textContent = "Einen Moment bitte …";
     try {
-      const r = await fetch(GV.fn("get-referral-code"), { method:"POST", headers: GV.headers(),
-        body: JSON.stringify({ email, referrer_name:name, lead_name:vorname, lead_phone:telefon, accepted_terms:true, website:$("gv-website").value }) });
+      const payload = { accepted_terms:true, website:$("gv-website").value, share_mode: mode };
+      if (token) payload.personal_token = token; else { payload.email = email; payload.referrer_name = name; }
+      if (mode === "person") { payload.lead_name = vorname; payload.lead_phone = telefon; }
+      const r = await fetch(GV.fn("get-referral-code"), { method:"POST", headers: GV.headers(), body: JSON.stringify(payload) });
       const data = await r.json();
-      if (!r.ok || !data.referral_code || !data.referral_id) throw new Error(data.error || "Fehler");
+      if (!r.ok || !data.referral_code || (mode === "person" && !data.referral_id)) throw new Error(data.error || "Fehler");
+      if (data.personal_token && TOKEN_RE.test(data.personal_token)) { ls.set("gv_pt", data.personal_token); token = data.personal_token; }
 
-      const link = location.origin + "/hallo/?ref=" + encodeURIComponent(data.referral_code) + "&rid=" + encodeURIComponent(data.referral_id);
-      const mobil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-      const vorn = name.split(/\s+/)[0], e1 = mobil ? " 😊" : "", e2 = mobil ? "👉 " : "";
-      const text = `Hey ${vorname}${e1}\n\nich hab da jemanden, den ich dir gerne mal empfehlen möchte.\n\nSascha ist Finanzcoach und hilft bei Themen wie Altersvorsorge, Vermögensaufbau und Absicherung.\n\nIch dachte mir, vielleicht ist das ja auch für dich interessant.${e1}\n\nEr hat ein kurzes Video gemacht, in dem er sich vorstellt und erklärt, was er macht. Schau einfach mal rein, wenn du magst.\n\nHier ist der Link:\n${e2}${link}\n\nLiebe Grüße\n${vorn}`;
+      const link = mode === "open"
+        ? location.origin + "/hallo/?ref=" + encodeURIComponent(data.referral_code)
+        : location.origin + "/hallo/?ref=" + encodeURIComponent(data.referral_code) + "&rid=" + encodeURIComponent(data.referral_id);
+      const vorn = (name || $("gv-me-name").textContent || "").split(/\s+/)[0];
+      const text = textFor(mode, stil, vorname, link, vorn);
       const wa = "https://wa.me/?text=" + encodeURIComponent(text);
 
-      ss.set(S.name, name); ss.set(S.email, email); ss.set(S.wa, wa); ss.set(S.lead, vorname); ss.set(S.created, "1"); ss.set(S.opened, "1");
-      erfolg(vorname); freischalten();
+      if (!token) { ss.set(S.name, name); ss.set(S.email, email); }
+      ss.set(S.wa, wa); ss.set(S.txt, text); ss.set(S.lead, mode === "person" ? vorname : ""); ss.set(S.created, "1"); ss.set(S.opened, "1");
+      erfolg(mode === "person" ? "Empfehlung für " + vorname + " erstellt!" : "Dein Link zum Teilen ist fertig!",
+             mode === "person" ? "Sende " + vorname + " jetzt die vorbereitete Nachricht in WhatsApp." : "Teile die Nachricht in einem Chat, einer Gruppe oder kopiere den Text für deinen Status.");
+      freischalten();
       if (tab && !tab.closed) tab.location.href = wa;
-      else $("gv-erfolg-text").textContent = "Deine Empfehlung wurde gespeichert. Öffne WhatsApp bitte über den Button unten.";
+      else $("gv-erfolg-text").textContent = "Gespeichert. Öffne WhatsApp bitte über den Button unten.";
     } catch (err) {
       if (tab && !tab.closed) tab.close();
       console.error(err);
       msg.className = "msg err"; msg.textContent = "❌ Das hat leider nicht funktioniert. Bitte versuche es noch einmal.";
-      btn.disabled = false; btn.textContent = "📲 Jetzt per WhatsApp weiterempfehlen";
+      btn.disabled = false; setMode(mode);
     }
   });
 
@@ -162,17 +250,26 @@
     const wa = ss.get(S.wa); if (!wa) return;
     ss.set(S.opened, "1"); freischalten(); window.open(wa, "_blank");
   });
+  async function copy(text, btn, label){
+    try { await navigator.clipboard.writeText(text); btn.textContent = "✓ Kopiert"; }
+    catch(_) { btn.textContent = "Bitte manuell kopieren"; }
+    setTimeout(() => btn.textContent = label, 2000);
+  }
+  $("gv-copy-text").addEventListener("click", e => copy(ss.get(S.txt) || "", e.currentTarget, "📋 Text kopieren (z. B. für deinen Status)"));
+  $("gv-mylink-copy").addEventListener("click", e => copy($("gv-mylink-input").value, e.currentTarget, "📋 Link kopieren"));
 
   $("gv-weitere-button").addEventListener("click", () => {
-    [S.wa, S.lead, S.created, S.opened].forEach(ss.del);
+    [S.wa, S.txt, S.lead, S.created, S.opened].forEach(ss.del);
     $("gv-vorname").value = ""; $("gv-telefon").value = "";
     $("gv-nach-whatsapp").hidden = true; $("gv-erfolg-box").hidden = true; $("gv-formular").hidden = false;
+    $("gv-copy-text").hidden = true; $("gv-mylink").hidden = true;
     $("gv-meldung").textContent = "";
-    const b = $("gv-button"); b.disabled = false; b.textContent = "📲 Jetzt per WhatsApp weiterempfehlen";
+    $("gv-button").disabled = false; setMode("person");
     setTimeout(() => $("gv-vorname").focus(), 100);
   });
 
   restore();
+  loadToken();
   window.addEventListener("pageshow", restore);
 })();
 </script>

@@ -24,6 +24,7 @@
 </div></header>
 <main id="inhalt">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 
 <div id="gv-app">
 
@@ -622,14 +623,34 @@ function gvFilterData(search,filter){return gvData.filter(item=>{const contactSt
 function gvContactBadgeClass(status){if(status==="Kontakt erlaubt")return"allowed";if(status==="Nicht kontaktieren")return"declined";return"pending"}
 
 function gvOpenExistingCustomer(){
-  document.getElementById("gv-modal-content").innerHTML=`<h2 class="gv-modal-title">Bestandskunden anschreiben</h2><p class="gv-modal-sub">Vorname eingeben und die fertige WhatsApp-Nachricht öffnen.</p><div class="gv-existing-form"><input id="gv-existing-firstname" type="text" placeholder="Vorname des Kunden" autocomplete="off"><button class="gv-existing-send" type="button" onclick="gvSendExistingCustomerWhatsApp()">💬 WhatsApp öffnen</button></div><div class="gv-existing-preview">Der Kunde erhält deine abgestimmte Nachricht mit dem direkten Link zum Empfehlungsprogramm. Auf unterstützten Geräten wird zusätzlich das 100-€-Prämienbild mitgeteilt.</div>`;
+  document.getElementById("gv-modal-content").innerHTML=`<h2 class="gv-modal-title">Bestandskunden anschreiben</h2><p class="gv-modal-sub">Vorname eingeben und die fertige WhatsApp-Nachricht öffnen.</p><div class="gv-existing-form"><input id="gv-existing-firstname" type="text" placeholder="Vorname des Kunden" autocomplete="off"><input id="gv-existing-lastname" type="text" placeholder="Nachname (für persönlichen Link)" autocomplete="off"><input id="gv-existing-email" type="email" placeholder="E-Mail des Kunden (für persönlichen Link)" autocomplete="off"><button class="gv-existing-send" type="button" style="background:#2a2a2a;color:#e5b94f;border:1px solid #e5b94f" onclick="gvCreatePersonalLink()">⭐ Persönlichen Link &amp; QR-Code erstellen</button><div id="gv-plink-box" style="display:none;margin:10px 0;padding:14px;border:1px solid #393939;border-radius:12px;background:#111;text-align:center"><div id="gv-plink-qr" style="background:#fff;display:inline-block;padding:10px;border-radius:10px"></div><input id="gv-plink-url" type="text" readonly style="margin-top:10px;width:100%"><button type="button" class="gv-detail-button" style="margin-top:8px" onclick="navigator.clipboard.writeText(document.getElementById('gv-plink-url').value).then(()=>this.textContent='✓ Kopiert')">📋 Link kopieren</button><p style="color:#888;font-size:12px;margin:8px 0 0">Kunde scannt den Code im Termin oder bekommt den Link per WhatsApp. Damit muss er seine Daten nie wieder eingeben.</p></div><button class="gv-existing-send" type="button" onclick="gvSendExistingCustomerWhatsApp()">💬 WhatsApp öffnen</button></div><div class="gv-existing-preview">Der Kunde erhält deine abgestimmte Nachricht mit dem direkten Link zum Empfehlungsprogramm. Auf unterstützten Geräten wird zusätzlich das 100-€-Prämienbild mitgeteilt.</div>`;
   document.getElementById("gv-modal").style.display="block";document.getElementById("gv-modal").scrollTop=0;
   setTimeout(()=>document.getElementById("gv-existing-firstname")?.focus(),100);
+}
+async function gvCreatePersonalLink(){
+  const first=(document.getElementById("gv-existing-firstname")?.value||"").trim();
+  const last=(document.getElementById("gv-existing-lastname")?.value||"").trim();
+  const email=(document.getElementById("gv-existing-email")?.value||"").trim();
+  if(!first){alert("Bitte den Vornamen des Kunden eingeben.");return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("Für den persönlichen Link brauche ich die E-Mail-Adresse des Kunden.");return}
+  try{
+    const {data:{session}}=await gvSupabase.auth.getSession();
+    if(!session)throw new Error("Bitte erneut anmelden.");
+    const r=await fetch(GV.fn("referrer-link"),{method:"POST",headers:{"Content-Type":"application/json",apikey:GV.KEY,Authorization:"Bearer "+session.access_token},body:JSON.stringify({action:"create",name:(first+" "+last).trim(),email})});
+    const d=await r.json();
+    if(!r.ok||!d.link)throw new Error(d.error||"Fehler");
+    window.gvPersonalLink={first,url:d.link};
+    document.getElementById("gv-plink-url").value=d.link;
+    const box=document.getElementById("gv-plink-qr");box.innerHTML="";
+    if(window.qrcode){const q=qrcode(0,"M");q.addData(d.link);q.make();box.innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:false});}
+    document.getElementById("gv-plink-box").style.display="block";
+  }catch(e){alert("Persönlicher Link konnte nicht erstellt werden: "+(e.message||"Unbekannter Fehler"))}
 }
 async function gvSendExistingCustomerWhatsApp(){
   const firstName=(document.getElementById("gv-existing-firstname")?.value||"").trim();
   if(!firstName){alert("Bitte den Vornamen des Kunden eingeben.");return}
 
+  const personal=(window.gvPersonalLink&&window.gvPersonalLink.first===firstName)?window.gvPersonalLink.url:"";
   const message=`Hi ${firstName},
 
 ich habe die Möglichkeit bekommen, meinen Bestandskunden für erfolgreiche Weiterempfehlungen eine Prämie anzubieten – und da wollte ich dich natürlich direkt mit einbeziehen.
@@ -640,9 +661,9 @@ Wenn du jemanden in deinem Freundes-, Familien- oder Kollegenkreis kennst, für 
 
 Hier findest du mein Empfehlungsprogramm:
 
-https://geldverstaendlich.de/weiterempfehlen
+${personal||"https://geldverstaendlich.de/weiterempfehlen"}
 
-Dort trägst du die Person oder auch mehrere Personen ein, an die du gerade denkst. Anschließend erhältst du einen persönlichen Link, den du einfach per WhatsApp an die jeweilige Person weiterleitest.
+${personal?"Das ist dein persönlicher Link – deine Daten sind schon hinterlegt. Du tippst nur noch den Vornamen ein, und WhatsApp öffnet sich mit einer fertigen Nachricht.":"Dort trägst du die Person oder auch mehrere Personen ein, an die du gerade denkst. Anschließend erhältst du einen persönlichen Link, den du einfach per WhatsApp an die jeweilige Person weiterleitest."}
 
 Vielleicht fällt dir ja direkt jemand ein.
 

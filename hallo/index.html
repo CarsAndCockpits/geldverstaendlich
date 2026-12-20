@@ -61,6 +61,7 @@
       <p>Wenn du Lust hast, deine Finanzen einmal gemeinsam mit mir anzuschauen, freue ich mich darauf, dich kennenzulernen.</p>
       <p style="font-weight:700">Unser erstes Gespräch ist kostenlos, unverbindlich und ohne Verpflichtung.</p>
 
+      <div class="field" id="gv-open-name-wrap" hidden style="text-align:left;margin-top:8px"><label for="gv-open-name">Wie heißt du? (Vorname)</label><input id="gv-open-name" class="input" type="text" autocomplete="given-name" maxlength="50" placeholder="Dein Vorname"></div>
       <button id="gv-allow" class="btn btn-wa btn-block" type="button" style="margin-top:8px">
         <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3 23.6L.8 31.2l7.8-2A15.2 15.2 0 1 0 16 .8Zm0 27.6a12.2 12.2 0 0 1-6.2-1.7l-.4-.2-4.6 1.2 1.2-4.5-.3-.5A12.4 12.4 0 1 1 16 28.4Zm6.8-9.2c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.3.4-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.900-1.1-1-1.9-2.2-2.100-2.600-.2-.4 0-.6.2-.8l.6-.7.4-.6c.1-.2 0-.5 0-.7l-1.2-2.800c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.300-1.300 3.100s1.4 3.500 1.600 3.700c.2.2 2.7 4.100 6.500 5.700.9.4 1.6.6 2.100.7.9.3 1.700.2 2.300.1.7-.1 2.200-.9 2.500-1.800.3-.9.3-1.700.2-1.800-.1-.2-.3-.3-.7-.5Z"/></svg>
         Ja, Sascha darf mich kontaktieren
@@ -99,9 +100,14 @@
   const ref = p.get("ref"), rid = p.get("rid");
   if (ref) ss.set("gv_referral_code", ref);
   if (rid && /^[0-9a-f-]{36}$/i.test(rid)) ss.set("gv_referral_id", rid);
+  else if (ref) ss.set("gv_referral_id", ""); // allgemein geteilter Link: Empfehlung entsteht erst bei Zustimmung
   if (ref || rid) history.replaceState({}, document.title, location.pathname + location.hash);
-  const ID = ss.get("gv_referral_id"), CODE = ss.get("gv_referral_code") || "";
-  if (ID) $("gv-termin-link").href = "/termin/?ref=" + encodeURIComponent(CODE) + "&rid=" + encodeURIComponent(ID);
+  let ID = ss.get("gv_referral_id") || "";
+  const CODE = ss.get("gv_referral_code") || "";
+  const OPEN = !ID && /^GV-[A-Z0-9]{6}$/i.test(CODE);
+  if (OPEN) $("gv-open-name-wrap").hidden = false;
+  const setTermin = () => { if (ID) $("gv-termin-link").href = "/termin/?ref=" + encodeURIComponent(CODE) + "&rid=" + encodeURIComponent(ID); };
+  setTermin();
 
   // Tracking (keine Cookies, je Ereignis nur einmal pro Sitzung)
   function track(ev){
@@ -138,10 +144,14 @@
     const waText = "Hi Sascha! 😊\nich habe mir dein Vorstellungsvideo angeschaut und würde mich gerne mal unverbindlich mit dir austauschen. Du darfst dich gerne bei mir melden.\n\nViele Grüße!\nMeine Empfehlungs-ID: " + (CODE || "nicht vorhanden");
     const waUrl = "https://wa.me/" + GV.WHATSAPP + "?text=" + encodeURIComponent(waText);
     const tab = decision === "allow" ? window.open("about:blank", "_blank") : null;
-    if (!ID) { if (tab) tab.close(); msg.className = "msg err"; msg.innerHTML = "⚠️ Diese Seite wurde nicht über einen persönlichen Empfehlungslink geöffnet. Du kannst aber direkt einen <a href='/termin/'>Termin buchen</a>."; return; }
+    if (!ID && OPEN && decision === "decline") { if (tab) tab.close(); msg.className = "msg ok"; msg.textContent = "✓ Alles klar. Ich werde dich nicht kontaktieren. Es wurden keine Daten von dir gespeichert."; $("gv-allow").hidden = true; $("gv-open-name-wrap").hidden = true; return; }
+    const openName = OPEN && !ID ? $("gv-open-name").value.trim() : "";
+    if (!ID && OPEN && !openName) { if (tab) tab.close(); msg.className = "msg err"; msg.textContent = "⚠️ Bitte gib kurz deinen Vornamen ein."; $("gv-open-name").focus(); return; }
+    if (!ID && !OPEN) { if (tab) tab.close(); msg.className = "msg err"; msg.innerHTML = "⚠️ Diese Seite wurde nicht über einen persönlichen Empfehlungslink geöffnet. Du kannst aber direkt einen <a href='/termin/'>Termin buchen</a>."; return; }
     $("gv-allow").disabled = $("gv-decline").disabled = true; msg.className = "msg"; msg.textContent = "Einen Moment bitte …";
     try {
-      const d = await send({ referral_id: ID, decision });
+      const d = await send(ID ? { referral_id: ID, decision } : { referral_code: CODE, lead_name: openName, decision });
+      if (!ID && d.referral_id) { ID = d.referral_id; ss.set("gv_referral_id", ID); setTermin(); $("gv-open-name-wrap").hidden = true; }
       if (decision === "allow") {
         msg.className = "msg ok";
         msg.innerHTML = '✅ Danke! Bitte sende jetzt die vorbereitete WhatsApp-Nachricht ab, damit ich dir antworten kann. <a href="' + waUrl + '" target="_blank" rel="noopener">WhatsApp erneut öffnen</a>';

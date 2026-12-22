@@ -135,10 +135,10 @@
       </div>
 
       <div class="gv-tabs">
-        <button id="gv-tab-today" class="gv-tab" onclick="gvSwitchTab('today')">✅ Heute <span id="gv-today-count" class="gv-tab-count" hidden></span></button>
-        <button id="gv-tab-referrals" class="gv-tab active" onclick="gvSwitchTab('referrals')">🤝 Empfehlungen</button>
-        <button id="gv-tab-rentencheck" class="gv-tab" onclick="gvSwitchTab('rentencheck')">📊 Rentenchecks</button>
-        <button id="gv-tab-chains" class="gv-tab" onclick="gvSwitchTab('chains')">🔗 <span class="gv-l-long">Rentencheck-Empfehlungen</span><span class="gv-l-short">Netzwerk</span></button>
+        <button id="gv-tab-today" class="gv-tab" onclick="gvSwitchTab('today')"><span class="gv-tab-ic">✅</span> Heute <span id="gv-today-count" class="gv-tab-count" hidden></span></button>
+        <button id="gv-tab-referrals" class="gv-tab active" onclick="gvSwitchTab('referrals')"><span class="gv-tab-ic">🤝</span> Empfehlungen</button>
+        <button id="gv-tab-rentencheck" class="gv-tab" onclick="gvSwitchTab('rentencheck')"><span class="gv-tab-ic">📊</span> Rentenchecks</button>
+        <button id="gv-tab-chains" class="gv-tab" onclick="gvSwitchTab('chains')"><span class="gv-tab-ic">🔗</span> <span class="gv-l-long">Rentencheck-Empfehlungen</span><span class="gv-l-short">Netzwerk</span></button>
       </div>
 
 
@@ -318,7 +318,7 @@
         </div>
       </section>
 
-      <div class="gv-panel" style="margin-top:18px">
+      <div class="gv-panel gv-backup" style="margin-top:18px">
         <h2 style="font-size:17px;margin:0 0 6px">💾 Datensicherung</h2>
         <p style="margin:0 0 12px;color:#aaa;font-size:13px;line-height:1.5">Jede Nacht wird automatisch eine Sicherung angelegt (30 Tage aufbewahrt). Lade dir zusätzlich ab und zu eine Kopie herunter. Die Datei enthält persönliche Daten, also sicher aufbewahren.</p>
         <button type="button" class="gv-detail-button" onclick="gvDownloadBackup(this)">Sicherung herunterladen</button>
@@ -589,6 +589,158 @@
 #gv-work-message{color:#e5b94f}#gv-work-empty{padding:15px 0;color:#aaa}
 @media(max-width:650px){#gv-app .gv-work-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#gv-app .gv-work-row{grid-template-columns:1fr}#gv-app .gv-work-head{flex-wrap:wrap}#gv-app .gv-work-action{flex-direction:row;align-items:center;flex-wrap:wrap}}
 </style>
+<style id="gv-handy">
+/* ===== Handy-Ansicht: große Schrift, Leiste unten, Karten ===== */
+@media(max-width:700px){
+  body.gv-in .site-header,body.gv-in .site-footer{display:none}
+  #gv-app{overflow:visible!important;font-size:16px;line-height:1.45}
+  #gv-app .gv-shell{padding:0 14px calc(96px + env(safe-area-inset-bottom))}
+  #gv-app .gv-header{margin:0 -14px 14px;padding:10px 14px}
+  #gv-app .gv-header h1{font-size:20px}
+  #gv-app .gv-logout{padding:0 14px;min-height:44px;font-size:14px}
+
+  /* Navigation unten, mit dem Daumen erreichbar */
+  #gv-app .gv-tabs{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:50;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#141414;border:0;border-top:1px solid #333;overflow:visible}
+  #gv-app .gv-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:4px 1px;border:0;border-radius:12px;background:transparent;color:#bbb;font-size:clamp(11.5px,3.25vw,13px);font-weight:700;letter-spacing:-.1px}
+  #gv-app .gv-tab.active{background:rgba(229,185,79,.14);color:#e5b94f}
+  #gv-app .gv-tab-ic{font-size:21px;line-height:1.1}
+  #gv-app .gv-tab-count{position:absolute;top:0;left:54%;margin:0;min-width:20px;padding:1px 6px;font-size:12px;line-height:18px}
+  #gv-app .gv-tab-count[hidden]{display:none}
+
+  /* Kennzahlen: alle sichtbar, kein seitliches Wischen */
+  #gv-app .gv-kpis{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 14px;padding:0;overflow:visible}
+  #gv-app .gv-kpis .gv-card{grid-column:span 2;min-width:0;min-height:0;padding:11px 10px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+  #gv-app .gv-kpis .gv-card:nth-child(n+4){grid-column:span 3}
+  #gv-app .gv-kpis .gv-card span{font-size:13px;line-height:1.25;margin:0;color:#c4c4c4;overflow-wrap:anywhere;hyphens:auto}
+  #gv-app .gv-kpis .gv-card strong{font-size:25px;line-height:1.1;margin:0}
+  #rc-quellen{font-size:15px!important;margin:0 0 16px!important;color:#ccc!important}
+  #gv-app .gv-stats-toggle{min-height:46px;font-size:15px;color:#ccc}
+  #gv-app .gv-summary span,#gv-app .gv-summary small{font-size:14px!important;color:#c0c0c0}
+  #gv-app.gv-show-stats .gv-grid{display:block}
+  #gv-app .gv-legend div{font-size:15px}#gv-app .gv-donut-center span{font-size:13px}
+
+  /* Überschriften, Suche, Knöpfe */
+  #gv-app .gv-panel{padding:16px 14px}
+  #gv-app .gv-panel h2,#gv-app .gv-mobile-section-head h2,#gv-app .gv-work-head h2{font-size:20px}
+  #gv-app .gv-quick button{min-height:50px;font-size:15px;line-height:1.2}
+  #gv-app .gv-mobile-tools{grid-template-columns:minmax(0,1fr) minmax(0,.72fr)}
+  #gv-app .gv-mobile-tools input,#gv-app .gv-mobile-tools select,#gv-app .gv-work-controls select{min-height:48px;font-size:16px}
+  #gv-app .gv-detail-button{min-height:46px;padding:10px 16px;font-size:15px;border-radius:10px}
+  #gv-app a.gv-detail-button{display:flex!important;align-items:center;justify-content:center;text-decoration:none}
+  #gv-app .gv-badge{font-size:13px!important;padding:5px 10px!important;line-height:1.2}
+  #gv-app .gv-badge.info{color:#ddd}
+
+  /* Karten */
+  #gv-app .gv-mc{padding:16px 14px;margin-bottom:12px}
+  #gv-app .gv-mc-name{min-width:0}
+  #gv-app .gv-mc-name strong{font-size:20px;line-height:1.25;overflow-wrap:anywhere}
+  #gv-app .gv-mc-name span{font-size:14px;color:#b5b5b5;margin-top:4px}
+  #gv-app .gv-mc-from{font-size:15px;color:#bbb}
+  #gv-app .gv-step{font-size:14px;padding:5px 11px;color:#a5a5a5}
+  #gv-app .gv-mc-contact a{display:flex;align-items:center;justify-content:center;min-height:48px;font-size:16px;padding:8px}
+  #gv-app .gv-mc-more summary{display:flex;align-items:center;min-height:44px;font-size:15px;color:#ddd;padding:0}
+  #gv-app .gv-mc-more summary::after{content:"▾";margin-left:auto;padding-left:10px;color:#e5b94f;font-size:18px}
+  #gv-app .gv-mc-more[open] summary::after{content:"▴"}
+  #gv-app .gv-mc-result{margin-top:12px;gap:2px 8px}
+  #gv-app .gv-mc-result span:first-child{width:100%;font-size:14px;color:#b5b5b5}
+  #gv-app .gv-mc-result strong{font-size:19px;color:#e5b94f}
+  #gv-app .gv-mc-result .gv-badge{display:none}
+  #gv-app .gv-mc-open{font-size:15px;font-weight:700;margin-top:8px}
+  #gv-app .gv-mobile-empty,#gv-app .gv-empty{font-size:16px;color:#b5b5b5;padding:32px 14px}
+
+  /* Aufgeklappter Bereich „Bearbeiten“ */
+  #gv-app .gv-followup label{font-size:15px}
+  #gv-app .gv-followup select{min-height:48px;font-size:16px}
+  #gv-app .gv-followup-done,#gv-app .gv-action-date,#gv-app .gv-no-action,#gv-app .gv-reminder-status,#gv-app .gv-reminder-done,#gv-app .gv-delete-protected{font-size:14px;color:#bbb}
+  #gv-app .gv-followup-done,#gv-app .gv-reminder-done{color:#54d990}
+  #gv-app .gv-reminder-button,#gv-app .gv-cancel-completion,#gv-app .gv-share-button,#gv-app .gv-mobile-action .gv-action-button{width:100%;min-height:48px;font-size:15px}
+  #gv-app .gv-delete-button{max-width:none!important;min-height:48px;font-size:15px!important}
+
+  /* Heute */
+  #gv-app #gv-work-panel{padding:0;border:0;background:transparent}
+  #gv-app .gv-work-head{align-items:center;flex-wrap:nowrap}
+  #gv-app .gv-work-kpis{gap:8px;margin:14px 0}
+  #gv-app .gv-work-kpis>div{padding:10px 8px;background:#191919;border:1px solid #2b2b2b;display:flex;flex-direction:column;justify-content:space-between}
+  #gv-app .gv-work-kpis span{font-size:13px;line-height:1.2;color:#c4c4c4}
+  #gv-app .gv-work-kpis strong{font-size:24px;margin-top:6px}
+  #gv-app .gv-work-controls{margin-bottom:12px;font-size:15px}
+  #gv-app .gv-work-controls label{display:none}
+  #gv-app .gv-work-controls select{flex:1;min-width:0}
+  #gv-app .gv-work-row{position:relative;gap:12px;padding:16px 14px;margin-bottom:12px;background:#151515;border:1px solid #2b2b2b;border-radius:14px}
+  #gv-app .gv-work-person strong{font-size:20px;padding-right:116px}
+  #gv-app .gv-work-person span,#gv-app .gv-work-person small,#gv-app .gv-work-task span{font-size:14px;color:#b5b5b5;margin-top:4px}
+  #gv-app .gv-work-task{padding:11px 12px;background:#1f1f1f;border-radius:10px}
+  #gv-app .gv-work-task strong{font-size:17px}
+  #gv-app .gv-work-badge{position:absolute;top:16px;right:14px;font-size:13px;padding:5px 10px}
+  #gv-app .gv-work-action .gv-detail-button{width:100%}
+  #gv-app #gv-work-more{width:100%}
+  #gv-app:not([data-tab="today"]) .gv-backup{display:none}
+  #gv-app .gv-backup p{font-size:15px!important;color:#bbb!important}
+  #gv-app .gv-backup .gv-detail-button{width:100%}
+
+  /* Netzwerk */
+  #gv-app #gv-view-chains .gv-panel{padding:0;border:0;background:transparent}
+  #gv-app .gv-chain-head{flex-direction:row;align-items:center;gap:10px}
+  #gv-app .gv-chain-head h2{margin:0}
+  #gv-app .gv-chain-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:8px;margin:14px 0}
+  #gv-app .gv-chain-tools label{min-width:0;font-size:14px}
+  #gv-app .gv-chain-tools input,#gv-app .gv-chain-tools select{min-height:48px}
+  #gv-app .gv-chain-card{padding:16px 14px}
+  #gv-app .gv-chain-top,#gv-app .gv-chain-bottom{font-size:15px;color:#c0c0c0}
+  #gv-app .gv-chain-bottom .gv-detail-button{width:100%}
+  #gv-app .gv-chain-people{margin:14px 0;gap:4px}
+  #gv-app .gv-chain-people strong{font-size:18px;margin:3px 0}
+  #gv-app .gv-chain-people div>span:not(.gv-chain-label){font-size:14px;color:#b5b5b5}
+  #gv-app .gv-chain-label{font-size:13px;text-transform:none;font-weight:700}
+  #gv-app .gv-chain-link{min-height:44px;font-size:15px}
+
+  /* Kontakt geöffnet: Vollbild, Wichtiges zuerst */
+  #gv-app .gv-modal{padding:0;background:#111}
+  #gv-app .gv-modal-card{width:100%;min-height:100%;margin:0;border:0;border-radius:0;padding:18px 14px calc(32px + env(safe-area-inset-bottom));box-shadow:none}
+  #gv-app .gv-modal-close{position:fixed;top:10px;right:12px;z-index:5;display:flex;align-items:center;justify-content:center;width:46px;height:46px;box-shadow:0 2px 10px rgba(0,0,0,.5);border-radius:50%;background:#2a2a2a;color:#fff;font-size:26px}
+  #gv-app .gv-modal-title{margin-right:56px;font-size:25px;overflow-wrap:anywhere}
+  #gv-app .gv-modal-sub{font-size:15px;line-height:1.9;color:#bbb;margin-bottom:14px}
+  #gv-app .gv-rd{display:flex;flex-direction:column}
+  #gv-app .gv-rd>.gv-contact-actions{order:1;grid-template-columns:1fr 1fr;margin:0 0 14px}
+  #gv-app .gv-rd>.gv-edit-panel{order:2;margin:0 0 22px}
+  #gv-app .gv-rd>h3,#gv-app .gv-rd>.gv-detail-grid,#gv-app .gv-rd>.gv-score-grid{order:3}
+  #gv-app .gv-rd>.gv-connection-box{order:4;margin:18px 0 0}
+  #gv-app .gv-rd>.gv-delete-wrap{order:5;margin-top:22px;padding-top:18px}
+  #gv-app .gv-contact-button{min-height:52px;padding:8px;font-size:16px;font-weight:700;line-height:1.2}
+  #gv-app .gv-rd h3{font-size:19px;margin:0 0 10px}
+  #gv-app .gv-edit-panel{padding:16px 14px;background:#191919}
+  #gv-app .gv-edit-field label{font-size:15px;text-transform:none;color:#ccc}
+  #gv-app .gv-edit-field select,#gv-app .gv-edit-field textarea,#gv-app .gv-edit-field input{min-height:50px;font-size:16px;background:#242424}
+  #gv-app .gv-next-action-note{font-size:14px;color:#b5b5b5;margin:12px 0}
+  #gv-app .gv-timestamps{gap:0;margin-top:6px}
+  #gv-app .gv-timestamp{display:flex;justify-content:space-between;gap:12px;background:transparent;border-radius:0;border-top:1px solid #303030;padding:10px 0}
+  #gv-app .gv-timestamp span{font-size:15px;text-transform:none;color:#b5b5b5;margin:0}
+  #gv-app .gv-timestamp strong{font-size:15px;text-align:right}
+  #gv-app .gv-save-button{min-height:52px;font-size:17px}
+  #gv-app .gv-save-message{font-size:15px;text-align:center}
+  #gv-app .gv-rd .gv-detail-grid{gap:0;background:#191919;border:1px solid #2b2b2b;border-radius:12px;padding:2px 14px}
+  #gv-app .gv-rd .gv-detail-item{display:flex;justify-content:space-between;align-items:baseline;gap:14px;background:transparent;border:0;border-radius:0;border-bottom:1px solid #2b2b2b;padding:12px 0}
+  #gv-app .gv-rd .gv-detail-item:last-child{border-bottom:0}
+  #gv-app .gv-rd .gv-detail-item.full{display:block}
+  #gv-app .gv-detail-label{font-size:15px;text-transform:none;color:#b5b5b5;margin:0;flex:0 1 46%}
+  #gv-app .gv-detail-value{font-size:16px}
+  #gv-app .gv-rd .gv-detail-item:not(.full) .gv-detail-value{flex:1 1 54%;text-align:right;font-weight:700}
+  #gv-app .gv-rd .gv-detail-item.full .gv-detail-value{margin-top:6px;font-size:15px;color:#ccc}
+  #gv-app .gv-connection-box{padding:14px;font-size:15px}
+  #gv-app .gv-code{font-size:14px}
+  #gv-app .gv-existing-send{min-height:52px;font-size:16px}
+  #gv-app .gv-existing-preview{font-size:15px}
+}
+@media(max-width:374px){
+  #gv-app .gv-tab{letter-spacing:-.3px;font-size:clamp(10.5px,3.2vw,12px)}
+  #gv-app .gv-detail-value{hyphens:auto}
+  #gv-app .gv-work-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #gv-app .gv-kpis .gv-card,#gv-app .gv-kpis .gv-card:nth-child(n+4){grid-column:span 3}
+  #gv-app .gv-kpis .gv-card:last-child{grid-column:span 6}
+  #gv-app .gv-rd>.gv-contact-actions{grid-template-columns:1fr}
+}
+</style>
+
 
 <script>
 const GV_SUPABASE_URL=GV.SUPABASE_URL;
@@ -613,9 +765,9 @@ async function gvLogin(){
   if(error){console.error(error);message.textContent="❌ Anmeldung fehlgeschlagen.";button.disabled=false;button.textContent="Anmelden";return}
   message.textContent="";button.disabled=false;button.textContent="Anmelden";await gvShowDashboard();
 }
-async function gvLogout(){await gvSupabase.auth.signOut();gvData=[];gvRentenData=[];gvRentenLoaded=false;gvRentenLoadError="";gvWorklistLimit=20;gvCloseModal();gvRenderWorklist();document.getElementById("gv-dashboard").style.display="none";document.getElementById("gv-login").style.display="flex"}
+async function gvLogout(){document.body.classList.remove("gv-in");await gvSupabase.auth.signOut();gvData=[];gvRentenData=[];gvRentenLoaded=false;gvRentenLoadError="";gvWorklistLimit=20;gvCloseModal();gvRenderWorklist();document.getElementById("gv-dashboard").style.display="none";document.getElementById("gv-login").style.display="flex"}
 async function gvCheckSession(){const {data:{session}}=await gvSupabase.auth.getSession();if(session){await gvShowDashboard()}else{document.getElementById("gv-login").style.display="flex"}}
-async function gvShowDashboard(){document.getElementById("gv-login").style.display="none";document.getElementById("gv-dashboard").style.display="block";if(window.matchMedia("(max-width:700px)").matches){gvSwitchTab("today")}else{document.getElementById("gv-app").dataset.tab="referrals"}await Promise.all([gvLoadData(),gvLoadRentenData()])}
+async function gvShowDashboard(){document.body.classList.add("gv-in");document.getElementById("gv-login").style.display="none";document.getElementById("gv-dashboard").style.display="block";if(window.matchMedia("(max-width:700px)").matches){gvSwitchTab("today")}else{document.getElementById("gv-app").dataset.tab="referrals"}await Promise.all([gvLoadData(),gvLoadRentenData()])}
 function gvUpdateTodayCount(){const o=parseInt(document.getElementById("work-overdue")?.textContent)||0,t=parseInt(document.getElementById("work-today")?.textContent)||0,b=document.getElementById("gv-today-count");if(!b)return;b.textContent=o+t;b.hidden=!(o+t);b.classList.toggle("gv-count-red",o>0)}
 
 async function gvSwitchTab(tab){
@@ -954,7 +1106,7 @@ function gvRenderRentenTable(){
 function gvRenderRentenMobile(){
   const container=document.getElementById("rc-mobile-cards"),empty=document.getElementById("rc-mobile-empty"),search=document.getElementById("rc-mobile-search").value.trim().toLowerCase(),filter=document.getElementById("rc-mobile-filter").value,filtered=gvFilterRenten(search,filter);
   container.innerHTML="";if(!filtered.length){empty.style.display="block";return}empty.style.display="none";
-  filtered.forEach(item=>{const card=document.createElement("div");card.className="gv-mobile-card gv-mc";card.setAttribute("onclick",`gvOpenRentenDetail('${gvEscapeAttribute(item.id)}')`);card.innerHTML=`<div class="gv-mc-top"><div class="gv-mc-name"><strong>${gvEscape(((item.firstname||"")+" "+(item.lastname||"")).trim()||"Unbekannt")}</strong><span>${gvEscape(gvDate(item.created_at))} · ${gvEscape(item.alter||"–")} J. · ${gvEscape(item.beruf||"–")}</span></div>${gvStatusBadge(item)}</div><div class="gv-mc-result"><span>Ergebnis</span><strong>${gvEscape(gvRentenResultLabel(item))}</strong>${gvLeadBadge(item)}</div><div class="gv-mc-open">Details ›</div>`;container.appendChild(card)});
+  filtered.forEach(item=>{const card=document.createElement("div");card.className="gv-mobile-card gv-mc";card.setAttribute("onclick",`gvOpenRentenDetail('${gvEscapeAttribute(item.id)}')`);card.innerHTML=`<div class="gv-mc-top"><div class="gv-mc-name"><strong>${gvEscape(((item.firstname||"")+" "+(item.lastname||"")).trim()||"Unbekannt")}</strong><span>${gvEscape(gvDate(item.created_at))} · ${gvEscape(item.assessment?.age?item.assessment.age+" Jahre":String(item.alter||"").split(";")[0]||"Alter offen")} · ${gvEscape(gvRentenOrigin(item))}</span></div>${gvStatusBadge(item)}</div><div class="gv-mc-result"><span>Ergebnis</span><strong>${gvEscape(gvRentenResultLabel(item))}</strong>${gvLeadBadge(item)}</div><div class="gv-mc-open">Details ›</div>`;container.appendChild(card)});
 }
 function gvOpenRentenDetail(id){
   const item=gvRentenData.find(x=>String(x.id)===String(id));if(!item)return;
@@ -971,19 +1123,19 @@ function gvOpenRentenDetail(id){
   const statuses=["Neu","Kontaktiert","Termin vereinbart","Abgeschlossen","Kein Interesse"];
   const statusOptions=statuses.map(status=>`<option value="${gvEscape(status)}" ${currentStatus===status?"selected":""}>${gvEscape(status)}</option>`).join("");
 
-  document.getElementById("gv-modal-content").innerHTML=`
+  document.getElementById("gv-modal-content").innerHTML=`<div class="gv-rd">
     <h2 class="gv-modal-title">${gvEscape(name)}</h2>
     <p class="gv-modal-sub">${gvLeadBadge(item)} &nbsp; ${gvStatusBadge(item)} &nbsp; Rentencheck vom ${gvEscape(gvDateTime(item.created_at))}</p>
 
     ${gvRentenConnectionHTML(item)}
     ${item.assessment?"":`<h3>Scores</h3><div class="gv-score-grid">${scores}</div>`}
 
-    <h3>${item.assessment?"Einschätzung und Angaben":"Antworten"}</h3>
+    <h3 class="gv-rd-h">${item.assessment?"Einschätzung und Angaben":"Antworten"}</h3>
     <div class="gv-detail-grid">${details}</div>
 
     <div class="gv-contact-actions">
       <button id="gv-send-renten-email" class="gv-contact-button gv-contact-mail" type="button" onclick="gvSendRentenEmail(\'${gvEscapeAttribute(item.id)}\',this)">✉️ E-Mail senden</button>
-      <a class="gv-contact-button gv-contact-meeting" href="/termin/?typ=rentenluecke" target="_blank" rel="noopener">📅 Terminbuchung öffnen</a>
+      <a class="gv-contact-button gv-contact-meeting" href="/termin/?typ=rentenluecke" target="_blank" rel="noopener">📅 Termin buchen</a>
     </div>
 
     <div class="gv-edit-panel">
@@ -1030,7 +1182,7 @@ function gvOpenRentenDetail(id){
       </div>
     </div>
     <div class="gv-delete-wrap"><button type="button" class="gv-delete-button" onclick="gvDeleteRenten('${gvEscapeAttribute(item.id)}',this)">🗑 Rentencheck löschen</button></div>
-  `;
+  </div>`;
   document.getElementById("gv-modal").style.display="block";document.getElementById("gv-modal").scrollTop=0;
 }
 
@@ -1251,7 +1403,7 @@ function gvRenderRentenChains(){
 }
 function gvRentenConnectionHTML(item){
   const parent=gvRentenParent(item),children=gvRentenData.filter(x=>String(x.referred_by)===String(item.id));
-  const origin=!item.referred_by?"Direkter Rentencheck":parent?gvRentenName(parent):"Empfehlungsgeber nicht verfügbar";
+  const origin=!item.referred_by?gvQuelleLabel(item.quelle):parent?gvRentenName(parent):"Empfehlungsgeber nicht verfügbar";
   return `<div class="gv-connection-box"><h3>Empfehlungszuordnung</h3><p><strong>Herkunft:</strong> ${gvEscape(origin)} ${parent?`<button type="button" class="gv-chain-link" onclick="gvOpenRentenDetail('${gvEscapeAttribute(parent.id)}')">Ansehen</button>`:""}</p>
     <p><strong>Persönlicher Empfehlungscode:</strong> <span class="gv-code">${gvEscape(item.share_code||"Noch kein Code vorhanden")}</span></p>
     <p><strong>Direkt gewonnene Kontakte:</strong> ${children.length}</p>

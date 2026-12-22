@@ -317,6 +317,13 @@
           <div id="rc-mobile-empty" class="gv-mobile-empty" style="display:none;">Noch keine Rentencheck-Leads vorhanden.</div>
         </div>
       </section>
+
+      <div class="gv-panel" style="margin-top:18px">
+        <h2 style="font-size:17px;margin:0 0 6px">💾 Datensicherung</h2>
+        <p style="margin:0 0 12px;color:#aaa;font-size:13px;line-height:1.5">Jede Nacht wird automatisch eine Sicherung angelegt (30 Tage aufbewahrt). Lade dir zusätzlich ab und zu eine Kopie herunter. Die Datei enthält persönliche Daten, also sicher aufbewahren.</p>
+        <button type="button" class="gv-detail-button" onclick="gvDownloadBackup(this)">Sicherung herunterladen</button>
+        <p id="gv-backup-message" role="status" aria-live="polite" style="margin:10px 0 0;font-size:13px;color:#bbb"></p>
+      </div>
     </div>
   </div>
 
@@ -826,7 +833,7 @@ function gvDeleteButtonHtml(item){
 async function gvDeleteReferral(id,button){
   const item=gvData.find(x=>String(x.id)===String(id));
   if(!item)return;
-  if(!window.confirm(`Möchtest du die Empfehlung für "${item.lead_name||"Unbekannt"}" wirklich dauerhaft löschen?\\n\\nDieser Vorgang kann nicht rückgängig gemacht werden.`))return;
+  if(!window.confirm(`Möchtest du die Empfehlung für "${item.lead_name||"Unbekannt"}" wirklich dauerhaft löschen?\n\nDieser Vorgang kann nicht rückgängig gemacht werden.`))return;
   const original=button.textContent;
   button.disabled=true;button.textContent="Wird gelöscht …";
   try{
@@ -876,7 +883,7 @@ function gvCancelCompletionHtml(item){
 async function gvCancelCompletion(id,button){
   const item=gvData.find(x=>String(x.id)===String(id));
   if(!item)return;
-  if(!window.confirm(`Abschluss für "${item.lead_name||"diese Empfehlung"}" wirklich stornieren?\\n\\nDie 100-€-Prämie wird gesperrt und die geplante Glückwunsch-E-Mail wird nicht versendet.`))return;
+  if(!window.confirm(`Abschluss für "${item.lead_name||"diese Empfehlung"}" wirklich stornieren?\n\nDie 100-€-Prämie wird gesperrt und die geplante Glückwunsch-E-Mail wird nicht versendet.`))return;
   const original=button.textContent;button.disabled=true;button.textContent="Wird storniert …";
   try{
     const {data:{session}}=await gvSupabase.auth.getSession();
@@ -896,7 +903,7 @@ function gvRewardHTML(item){
   if(contactStatus!=="Kontakt erlaubt")return`<span class="gv-no-action">Wartet auf Zustimmung</span>`;
   if(item.completion_cancelled_at)return`<div class="gv-action-box"><span class="gv-badge declined">✕ Abschluss storniert</span><span class="gv-action-date">Storniert: ${gvEscape(gvDate(item.completion_cancelled_at))}</span></div>`;
   if(!item.completed_at)return`<div class="gv-action-box"><button class="gv-action-button" type="button" onclick="gvReferralAction('${gvEscapeAttribute(item.id)}','complete',this)">✓ Abschluss eintragen</button></div>`;
-  if(item.reward_status!=="Ausgezahlt")return`<div class="gv-action-box"><span class="gv-badge reward-open">${gvEuro(item.reward_amount||100)} Prämie offen</span><span class="gv-action-date">Abschluss: ${gvEscape(gvDate(item.completed_at))}</span><button class="gv-action-button gv-paid-button" type="button" onclick="gvReferralAction('${gvEscapeAttribute(item.id)}','mark_paid',this)">Als ausgezahlt markieren</button>${gvCancelCompletionHtml(item)}${item.reward_notification_sent_at?'<span class="gv-action-date">✓ Glückwunsch-E-Mail versendet</span>':'<span class="gv-action-date">Glückwunsch-E-Mail frühestens 28 Tage nach Abschluss</span>'}</div>`;
+  if(item.reward_status!=="Ausgezahlt")return`<div class="gv-action-box"><span class="gv-badge reward-open">${gvEuro(item.reward_amount||100)} Prämie offen</span><span class="gv-action-date">Abschluss: ${gvEscape(gvDate(item.completed_at))}</span><button class="gv-action-button gv-paid-button" type="button" onclick="gvReferralAction('${gvEscapeAttribute(item.id)}','mark_paid',this)">Als ausgezahlt markieren</button>${gvCancelCompletionHtml(item)}${item.reward_notification_sent_at?'<span class="gv-action-date">✓ Glückwunsch-E-Mail versendet</span>':'<span class="gv-action-date">Glückwunsch-E-Mail frühestens 35 Tage nach Abschluss</span>'}</div>`;
   return`<div class="gv-action-box"><span class="gv-badge reward-paid">✓ ${gvEuro(item.reward_amount||100)} ausgezahlt</span><span class="gv-action-date">Abschluss: ${gvEscape(gvDate(item.completed_at))}</span><span class="gv-action-date">Auszahlung: ${gvEscape(gvDate(item.reward_paid_at))}</span></div>`;
 }
 async function gvReferralAction(referralId,action,button){
@@ -1022,6 +1029,7 @@ function gvOpenRentenDetail(id){
         <span id="gv-rc-save-message" class="gv-save-message"></span>
       </div>
     </div>
+    <div class="gv-delete-wrap"><button type="button" class="gv-delete-button" onclick="gvDeleteRenten('${gvEscapeAttribute(item.id)}',this)">🗑 Rentencheck löschen</button></div>
   `;
   document.getElementById("gv-modal").style.display="block";document.getElementById("gv-modal").scrollTop=0;
 }
@@ -1097,6 +1105,52 @@ async function gvSaveRentenLead(id){
     button.disabled=false;
     button.textContent="Änderungen speichern";
   }
+}
+
+async function gvDeleteRenten(id,button){
+  const item=gvRentenData.find(x=>String(x.id)===String(id));
+  if(!item)return;
+  const name=gvRentenName(item);
+  if(!window.confirm(`Möchtest du den Rentencheck von "${name}" mit allen Angaben und Notizen wirklich dauerhaft löschen?\n\nDieser Vorgang kann nicht rückgängig gemacht werden.`))return;
+  const original=button.textContent;
+  button.disabled=true;button.textContent="Wird gelöscht …";
+  try{
+    const {data:{session}}=await gvSupabase.auth.getSession();
+    if(!session)throw new Error("Bitte erneut anmelden.");
+    const {data,error}=await gvSupabase.rpc("admin_delete_rentencheck",{p_lead_id:id});
+    if(error)throw error;
+    if(data!==true)throw new Error("Die Löschung wurde nicht bestätigt.");
+    gvCloseModal();await gvLoadRentenData();
+  }catch(error){
+    console.error(error);
+    alert("Löschen fehlgeschlagen: "+(error.message||"Unbekannter Fehler"));
+    button.disabled=false;button.textContent=original;
+  }
+}
+
+/* Datensicherung: alle Daten als Datei auf das eigene Gerät laden */
+async function gvDownloadBackup(button){
+  const original=button.textContent;button.disabled=true;button.textContent="Wird vorbereitet …";
+  const message=document.getElementById("gv-backup-message");message.textContent="";
+  try{
+    const {data:{session}}=await gvSupabase.auth.getSession();
+    if(!session)throw new Error("Bitte erneut anmelden.");
+    const out={erstellt:new Date().toISOString()};
+    for(const table of ["referrers","referrals","rentencheck_leads"]){
+      const rows=[];
+      for(let from=0;;from+=500){
+        const {data,error}=await gvSupabase.from(table).select("*").order("id").range(from,from+499);
+        if(error)throw error;
+        rows.push(...(data||[]));if((data||[]).length<500)break;
+      }
+      out[table]=rows;
+    }
+    const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));
+    const a=document.createElement("a");a.href=url;a.download="geldverstaendlich-sicherung-"+new Date().toLocaleDateString("sv-SE")+".json";
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+    message.textContent=`✓ Gesichert: ${out.referrers.length} Empfehlungsgeber, ${out.referrals.length} Empfehlungen, ${out.rentencheck_leads.length} Rentenchecks.`;
+  }catch(error){console.error(error);message.textContent="❌ Sicherung fehlgeschlagen: "+(error.message||"Unbekannter Fehler");}
+  finally{button.disabled=false;button.textContent=original;}
 }
 
 async function gvSendRentenEmail(id,button){

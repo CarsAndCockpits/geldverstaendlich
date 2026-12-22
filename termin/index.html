@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0c0c0c">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/style.css?v=6">
 <script src="/assets/site.js?v=4"></script>
 </head>
 <body>
@@ -95,7 +95,8 @@
     document.getElementById("wa-direct").href = "https://wa.me/" + (GV.WHATSAPP || "4915567268769") + "?text=" + encodeURIComponent(msg);
     renderTiles();
     if (loaded) showCal();
-    try { history.replaceState(null, "", "?" + new URLSearchParams({ ...Object.fromEntries(p), typ: k })); } catch(_) {}
+    // Name, E-Mail und IDs aus der Adresszeile entfernen (bleiben nur im Speicher der Seite)
+    try { history.replaceState(null, "", "?typ=" + k); } catch(_) {}
   }
   function showCal(){
     const box = document.getElementById("cal-box");
@@ -104,7 +105,6 @@
     if (!window.Cal) {
       (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
       Cal("init", "gv", { origin: "https://app.cal.com" });
-      Cal.ns.gv("ui", { theme: "dark", cssVarsPerTheme: { dark: { "cal-brand": "#e5b94f" } }, hideEventTypeDetails: false, layout: "month_view" });
     }
     const config = { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "dark", "metadata[quelle]": quelle, "metadata[typ]": typ };
     if (ref) config["metadata[ref]"] = ref;
@@ -113,6 +113,7 @@
     if (p.get("email")) config.email = p.get("email");
     if (p.get("lead")) config["metadata[lead]"] = p.get("lead");
     Cal.ns.gv("inline", { elementOrSelector: "#cal-inline", config, calLink: TYPES[typ].link });
+    Cal.ns.gv("ui", { theme: "dark", cssVarsPerTheme: { dark: { "cal-brand": "#e5b94f" } }, hideEventTypeDetails: false, layout: "month_view" });
   }
   document.getElementById("cal-load").addEventListener("click", () => { loaded = true; showCal(); });
   select(typ);
